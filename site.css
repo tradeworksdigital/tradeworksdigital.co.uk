@@ -27,3 +27,13 @@ a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !importa
   @view-transition{navigation:auto;}
   ::view-transition-old(root), ::view-transition-new(root){animation-duration:.2s;}
 }
+/* Cookie banner (consent.js) */
+.cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 18px;background:var(--ink);color:var(--paper);border:1px solid var(--line-dark);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.28);font-size:0.9rem;line-height:1.45}
+.cookie-banner[hidden]{display:none}
+.cookie-text{margin:0;flex:1 1 300px}
+.cookie-text a{color:var(--paper);text-decoration:underline;text-underline-offset:2px}
+.cookie-actions{display:flex;gap:10px;flex:0 0 auto}
+.cookie-btn{min-height:44px;min-width:96px;padding:0 18px;font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:0;border-radius:var(--radius);cursor:pointer}
+.cookie-btn:hover{background:#fff}
+.cookie-btn:focus-visible,.cookie-text a:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media (max-width:860px){.has-cookie-banner .m-cta{display:none!important}.cookie-banner{left:10px;right:10px;bottom:10px}.cookie-actions{width:100%}.cookie-btn{flex:1}}

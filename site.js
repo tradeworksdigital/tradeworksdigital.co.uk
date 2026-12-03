@@ -159,6 +159,7 @@
         .then(function (res) {
           if (!res.ok) throw new Error('bad');
           form.hidden = true;
+          try { window.dispatchEvent(new Event('twd:lead')); } catch (err) {} // consent.js counts it in Analytics (only if cookies were accepted)
           var done = document.querySelector('[data-form-done]');
           if (done) { done.hidden = false; done.focus(); }
         })
