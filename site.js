@@ -101,21 +101,30 @@
   if (bar) {
     var book = document.getElementById('book');
     var bookVisible = false;
-    var lastY = window.scrollY, goingUp = true;
+    // Stays up once you're past the first screen, scrolling either way; hides only while the booking section is on screen.
+    // Safari on iPhone: the toolbar grows and shrinks while scrolling, so measure with the layout viewport (steady),
+    // ignore the bounce past the top, and never switch again until the slide has finished (no flicker).
+    var shown = false, lockedUntil = 0, ticking = false, LOCK_MS = 320;
     function update() {
-      var y = window.scrollY;
-      if (Math.abs(y - lastY) > 6) { goingUp = y < lastY; lastY = y; }
-      var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
-      var past = y > window.innerHeight * 0.6;
-      bar.classList.toggle('is-shown', past && !bookVisible && (goingUp || atEnd));
+      ticking = false;
+      var vh = document.documentElement.clientHeight;
+      var y = Math.max(window.scrollY, 0);
+      var want = y > vh * 0.6 && !bookVisible;
+      if (want === shown) return;
+      var now = Date.now();
+      if (now < lockedUntil) { setTimeout(onScroll, lockedUntil - now); return; }
+      shown = want; lockedUntil = now + LOCK_MS;
+      bar.classList.toggle('is-shown', shown);
     }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     if (book && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         bookVisible = entries[0].isIntersecting;
         update();
       }, { rootMargin: '0px 0px -20% 0px' }).observe(book);
     }
-    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     update();
   }
 
