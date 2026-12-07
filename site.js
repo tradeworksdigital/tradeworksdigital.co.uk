@@ -96,6 +96,19 @@
     counters.forEach(function (el) { co.observe(el); });
   }
 
+  /* ---------- Mobile header "Book a call": hidden while a booking section or end-of-page call to action is on screen,
+     so there's never two booking buttons in view ---------- */
+  var hb = document.querySelector('.sh-book-m');
+  var ctas = document.querySelectorAll('#book, .cta-band');
+  if (hb && ctas.length && 'IntersectionObserver' in window) {
+    var onScreen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+      hb.classList.toggle('is-off', onScreen.size > 0);
+    });
+    ctas.forEach(function (el) { io.observe(el); });
+  }
+
   /* ---------- Enquiry form -> your CRM (Twenty webhook or relay), sent as JSON ---------- */
   var form = document.querySelector('form[data-enquiry]');
   var formShownAt = Date.now();
