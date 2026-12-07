@@ -266,6 +266,7 @@
   .out{padding:20px 22px;}
   .out::before{left:-28px;}
   @media (max-width:900px){ .bucket{gap:34px; margin-top:34px;} .out::before{left:50%; top:-28px;} .flow{gap:30px;} .flow .node:not(:last-child)::after{bottom:-26px;} }
+  .prose p.pull{font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:clamp(1.5rem,3.2vw,2.125rem); line-height:1.15; color:var(--ink); border-left:4px solid var(--orange); border-radius:0; padding:6px 0 6px 18px; margin:30px 0 16px; text-wrap:balance;}
   .rvo .tsub{display:block; font-weight:400; font-size:0.875rem; color:var(--grey); margin-top:4px;}
   .rvo.lpe tbody th{width:20%;}
   .rvo.lpe td:last-child{font-style:italic;}
@@ -547,9 +548,33 @@
         <p>If any of these are true for your site, fix them before you spend another pound on ads.</p>
       </div>
 
+      <div class="reveal">
+        <div class="prose">
+          <h2>Know your numbers before you spend</h2>
+          <p>Fixing the website stops the leak. The next question is how much each customer is worth to you, and how much you can afford to pay to win one. Without that, any ad budget is a guess.</p>
+          <p>Alex Hormozi, who built and invests in a portfolio of businesses and talks about this on his podcast <i>The Game</i>, calls the comparison between the two numbers &ldquo;the ratio that runs everything&rdquo;. His advice is to get that ratio steady before you scale up your ad spend.</p>
+        </div>
+        <div class="rvo-scroll">
+          <table class="rvo">
+            <thead><tr><th scope="col">Number</th><th scope="col">What it means</th><th scope="col">How to work it out</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LTV<br><span class="tsub">Lifetime value</span></th><td>What one customer is worth to you over all the work they give you</td><td>Average profit per job &times; jobs per year &times; years they stay. Use profit, not takings.</td></tr>
+              <tr><th scope="row">CAC<br><span class="tsub">Customer acquisition cost</span></th><td>What it costs you to win one new customer</td><td>Total spent on ads and marketing in a month &divide; new customers that month</td></tr>
+              <tr><th scope="row">LTV : CAC</th><td>Whether winning customers is worth it</td><td>LTV &divide; CAC. A common rule of thumb is at least 3 to 1.</td></tr>
+              <tr><th scope="row">Payback period</th><td>How long until a new customer has paid back what it cost to win them</td><td>CAC &divide; profit per customer per month</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p class="stat-note"><b>An example, with made-up figures:</b> a heating engineer makes £150 profit on a typical job, and a customer books about two jobs a year for three years. That&#39;s an LTV of £900. If £600 of ads in a month brings in six new customers, the CAC is £100. That&#39;s 9 to 1, so the ads are worth growing. If the same £600 brings in one customer, the CAC is £600, the ratio is 1.5 to 1, and the money is better spent fixing the website first.</p>
+          <p class="pull">What you can&#39;t track, you can&#39;t improve.</p>
+          <p>Count your real calls and enquiries, know where each one came from, and you&#39;ll know exactly what every pound of ads brings back.</p>
+        </div>
+      </div>
+
       <div class="post-note reveal">
         <p>Written 7 December 2026 by Mosa, founder of Tradeworks Digital. Examples come from sites we&#39;ve reviewed, with all client details left out.</p>
-        <p>Sources: <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet investor relations, Q4 and full-year 2025 results</a> · <a href="https://support.google.com/google-ads/answer/156066" target="_blank" rel="noopener">Google Ads Help, about ad quality</a> · <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener">Google Ads Help, about Quality Score</a> · <a href="https://support.google.com/google-ads/answer/6167130" target="_blank" rel="noopener">Google Ads Help, using Quality Score to improve performance</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">Google Search Central, sitemaps</a> · <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Google, how local ranking works</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance" target="_blank" rel="noopener">Chrome for Developers, Modern Web Guidance</a> · <a href="https://cardealer5.co.uk/faqs.php" target="_blank" rel="noopener">Car Dealer 5, FAQs</a> · <a href="https://www.gohighlevel.com/" target="_blank" rel="noopener">HighLevel</a> · <a href="https://w3techs.com/technologies/details/cm-wordpress" target="_blank" rel="noopener">W3Techs, WordPress usage</a></p>
+        <p>Sources: <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet investor relations, Q4 and full-year 2025 results</a> · <a href="https://support.google.com/google-ads/answer/156066" target="_blank" rel="noopener">Google Ads Help, about ad quality</a> · <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener">Google Ads Help, about Quality Score</a> · <a href="https://support.google.com/google-ads/answer/6167130" target="_blank" rel="noopener">Google Ads Help, using Quality Score to improve performance</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">Google Search Central, sitemaps</a> · <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Google, how local ranking works</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance" target="_blank" rel="noopener">Chrome for Developers, Modern Web Guidance</a> · <a href="https://cardealer5.co.uk/faqs.php" target="_blank" rel="noopener">Car Dealer 5, FAQs</a> · <a href="https://www.gohighlevel.com/" target="_blank" rel="noopener">HighLevel</a> · <a href="https://w3techs.com/technologies/details/cm-wordpress" target="_blank" rel="noopener">W3Techs, WordPress usage</a> · <a href="https://podscripts.co/podcasts/the-game-with-alex-hormozi/ltv-vs-cac-the-ratio-that-runs-everything-ep-889" target="_blank" rel="noopener">The Game with Alex Hormozi, &ldquo;LTV vs CAC: The Ratio That Runs Everything&rdquo;</a> · <a href="https://www.shopify.com/uk/blog/what-is-a-good-ltv-to-cac-ratio" target="_blank" rel="noopener">Shopify, what is a good LTV to CAC ratio</a></p>
       </div>
     </div>
   </section>
