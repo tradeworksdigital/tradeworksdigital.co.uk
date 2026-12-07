@@ -242,6 +242,11 @@
   .g-steps li::before{content:counter(gs); grid-row:1 / span 2; width:24px; height:24px; border-radius:50%; background:var(--ink); color:var(--paper); display:inline-flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600;}
   .g-col.paid .g-steps li::before{background:var(--orange);}
   .g-steps b{font-size:1rem;}
+  .rvo .tsub{display:block; font-weight:400; font-size:0.875rem; color:var(--grey); margin-top:4px;}
+  .rvo.lpe tbody th{width:20%;}
+  .rvo.lpe td:last-child{font-style:italic;}
+  .ticks.miss li{padding:10px 0;}
+  .ticks.miss li::before{content:"✕"; flex-shrink:0; width:16px; font-weight:800; color:var(--orange-dark);}
   .g-steps span{font-size:0.875rem; color:var(--ink-soft); line-height:1.45;}
   @media (max-width:900px){
     .dg{padding:20px 16px; box-shadow:5px 5px 0 rgba(28,32,36,.12);}
@@ -315,7 +320,7 @@
       <a href="work.html" class="tlink back-link">← All work and posts</a>
       <div style="margin-top:10px;"><span class="eyebrow">Guide · Google ads · December 2026</span></div>
       <h1>Paying for Google ads with a broken website is filling a <em>leaking bucket</em>.</h1>
-      <p class="lede">What Google digital marketing actually is, how Google makes its money and decides who gets seen, and what we found when we looked under the bonnet of three local businesses.</p>
+      <p class="lede">What Google digital marketing actually is, how Google makes its money and decides who gets seen, and what we keep finding when we look under the bonnet of local business websites.</p>
     </div>
   </section>
 
@@ -338,7 +343,7 @@
           <div class="stat-card"><b>72%</b><p>of Alphabet&#39;s revenue in the last quarter of 2025 came from Google advertising: $82.3bn out of $113.8bn.</p><span>Alphabet, Q4 2025 results</span></div>
           <div class="stat-card"><b>$63.1bn</b><p>from Search and other ads in that one quarter, up 17% on a year before.</p><span>Alphabet, Q4 2025 earnings call</span></div>
         </div>
-        <div class="prose"><p class="stat-note">That&#39;s why this matters to a plumber, a cleaner or a car dealer. Google&#39;s ad business only works while searchers trust what it shows them, so it rewards ads and pages that give people what they searched for, and charges more for the ones that don&#39;t.</p></div>
+        <div class="prose"><p class="stat-note">That&#39;s why this matters to any local business. Google&#39;s ad business only works while searchers trust what it shows them, so it rewards ads and pages that give people what they searched for, and charges more for the ones that don&#39;t.</p></div>
       </div>
 
       <figure class="dg reveal" aria-labelledby="dg1-t">
@@ -377,6 +382,27 @@
         <p>So a poor website doesn&#39;t just lose the visitor. It can make every click cost more in the first place.</p>
       </div>
 
+      <div class="reveal">
+        <div class="prose">
+          <h2>Landing page experience, in plain English</h2>
+          <p>Landing page experience is Google&#39;s rating of the page someone lands on after clicking your ad. Google rates it Above average, Average or Below average. Here&#39;s what it looks at, in basic technical terms, with the version you&#39;d tell a five-year-old next to it.</p>
+        </div>
+        <div class="rvo-scroll">
+          <table class="rvo lpe">
+            <thead><tr><th scope="col">What Google looks at</th><th scope="col">Basic technical terms</th><th scope="col">Explained like you&#39;re 5</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Relevance</th><td>The page matches the ad and the search. Someone who searched &ldquo;boiler repair Leeds&rdquo; and clicked a boiler repair ad lands on a boiler repair page, not the homepage.</td><td>You asked for an ice cream and got handed a sandwich. You&#39;d walk off.</td></tr>
+              <tr><th scope="row">Useful, original content</th><td>The page answers the question: what you do, where, roughly how much, and how to book. Not copied or thin.</td><td>The shop has the toy you came for, with the price on it.</td></tr>
+              <tr><th scope="row">Trust</th><td>It&#39;s clear who the business is: name, contact details, reviews, a privacy policy, no misleading claims.</td><td>You can see the shopkeeper&#39;s name above the door, so you know it&#39;s a real shop.</td></tr>
+              <tr><th scope="row">Works on a phone</th><td>The layout fits the screen, text is readable without zooming, buttons are big enough to tap.</td><td>The door is the right size for you to walk through.</td></tr>
+              <tr><th scope="row">Loads fast</th><td>The main content appears within a few seconds on mobile data. Heavy images and too many plug-ins slow it down.</td><td>If the shop door takes ages to open, you go next door.</td></tr>
+              <tr><th scope="row">Easy to act on</th><td>The call button, quote form and booking are easy to find and work. Nothing pops up and blocks the page.</td><td>The till is right at the front, so you can pay and go home happy.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose"><p class="stat-note"><b>How Google checks it:</b> its systems visit the page, including its own crawlers, and look at how real visitors behave on it. Google doesn&#39;t publish the exact formula (which makes sense: Google Search and other ads brought in over $63 billion in the last three months of 2025 alone, according to <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet&#39;s Q4 2025 results</a>, so if the rules were public, people would game them). It only gives you the rating and its advice on what to improve.</p></div>
+      </div>
+
       <figure class="dg reveal" aria-labelledby="dg2-t">
         <figcaption id="dg2-t" class="dg-head"><span class="dg-tag">Diagram 2</span><b>Google&#39;s business and the rules it sets</b><span class="dg-sub">Both halves of the results page read your website.</span></figcaption>
         <div class="g-top"><b>The searcher</b><span>Wants the right business, fast. If Google keeps showing bad results, they stop trusting it, and the ad money dries up.</span></div>
@@ -402,26 +428,17 @@
       </figure>
 
       <div class="prose reveal">
-        <h2>What we found in three businesses</h2>
-        <p>We&#39;ve analysed three local businesses&#39; sites and the money going into them. We&#39;re not naming anyone. The numbers are real.</p>
+        <h2>What we keep finding under the bonnet</h2>
+        <p>We review local business websites and the money going into them. The details stay private, but the same three problems come up again and again.</p>
 
-        <h3>Business 1: an exterior cleaning company</h3>
-        <p>A strong reputation with lots of five-star reviews, and spending around £2,700 a month on Google Ads. Here&#39;s what was underneath:</p>
-        <ul>
-          <li><b>No sitemap had been submitted to Google.</b></li>
-          <li>Its three main service pages <b>weren&#39;t on Google at all</b>. The site&#39;s own menus linked to old copies of those pages 43 times each, and to the new ones zero times. Some services had up to nine near-identical pages competing with each other.</li>
-          <li>Pages that returned &ldquo;not found&rdquo;.</li>
-          <li>A mobile speed score of 48 to 61 out of 100, with the main content taking 5 to 6 seconds to appear on a phone.</li>
-          <li>No prices, no booking, no reply-time promise.</li>
-        </ul>
-        <p>The result: Google showed the site about 64,500 times in three months, and 263 people clicked. That&#39;s 0.4%. In the ads, one campaign took 44% of the budget at about £100 per recorded conversion, while Local Services Ads, which barely use the website, came in at about £7. Another £139 went on searches for other towns and competitors&#39; names.</p>
+        <h3>1. Google can&#39;t find the pages that matter</h3>
+        <p>No sitemap submitted. The main service pages missing from Google, because nothing on the site links to them, while old copies of the same pages still get all the links. Several near-identical pages for one service, competing with each other. Pages that return &ldquo;not found&rdquo;. Meanwhile the business is paying for ads every month to send people to that same site.</p>
 
-        <h3>Business 2: a used car dealer</h3>
-        <p>The site ran on a rented dealer platform. A mobile speed score of 48, about 10 seconds to load on a phone, and the stock, leads and photos all held inside someone else&#39;s system. Moving off it meant redirecting 87 old web addresses one by one, because every one of them would otherwise have turned into a broken page that Google had already indexed.</p>
-        <p>After the rebuild: a score of 98, 1.2 seconds to load, and every old address forwarding to its new page.</p>
+        <h3>2. The site is rented, slow, or both</h3>
+        <p>Sites on rented platforms or heavy page builders that take 5 to 10 seconds to load on a phone. Stock, leads and photos held inside someone else&#39;s system, so moving means rebuilding and redirecting every old web address by hand, or losing what Google has already indexed.</p>
 
-        <h3>Business 3: who was meant to catch this?</h3>
-        <p>The third pattern isn&#39;t one site. It&#39;s who was looking after them. In each case someone was being paid every month: a website provider, a platform, an ads manager. In the cleaning company&#39;s case, a monthly website fee and a separate person running the ads. Nobody had submitted the sitemap or noticed the main pages were missing from Google.</p>
+        <h3>3. Nobody who was paid to look actually looked</h3>
+        <p>In each case someone was being paid every month: a website provider, a platform or an ads manager. The basics still weren&#39;t done.</p>
         <p>In our experience, a lot of marketing agencies are set up to run ads, not to fix websites. Spending the budget is easy to report on. Finding out why the main pages aren&#39;t on Google takes technical work, and when results don&#39;t come, the algorithm gets the blame.</p>
       </div>
 
@@ -470,9 +487,44 @@
         <p>If the answers are vague, that tells you something. A good company will show you the numbers.</p>
       </div>
 
+      <div class="reveal">
+        <div class="prose">
+          <h2>What we&#39;ve seen other companies use</h2>
+          <p>None of these tools is bad on its own. Some are very big businesses. The question is whether whoever sets them up for you gets the basics right, and whether you can leave with what you paid for.</p>
+        </div>
+        <div class="rvo-scroll">
+          <table class="rvo">
+            <thead><tr><th scope="col">What it is</th><th scope="col">How big</th><th scope="col">What to check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Rented industry platforms<br><span class="tsub">e.g. Car Dealer 5, for car dealers</span></th><td>Around 2,300 UK dealers and 63,000+ vehicles advertised; running since 2011.</td><td>Its own FAQ says you can&#39;t take the website with you if you leave. Check what you keep: domain, stock data, photos, leads.</td></tr>
+              <tr><th scope="row">White-label marketing platforms<br><span class="tsub">e.g. HighLevel, resold by agencies under their own name</span></th><td>120,000+ customers and over 1 million small businesses. Revenue isn&#39;t published.</td><td>Whose account is it? If the agency owns it, your contacts, forms and phone numbers sit in their account.</td></tr>
+              <tr><th scope="row">WordPress with page builders and plug-ins</th><td>WordPress runs about 40% of all websites.</td><td>Heavy builders and stacks of plug-ins slow phones down, and every plug-in needs keeping up to date.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose reveal">
+        <h2>Basic mistakes we&#39;ve seen</h2>
+        <p>These are entry-level. Every one is quick to check, and most are free to fix.</p>
+        <ul class="ticks miss">
+          <li><span>No sitemap submitted to Google</span></li>
+          <li><span>Pages that return &ldquo;not found&rdquo; (404)</span></li>
+          <li><span>Duplicate pages for the same service</span></li>
+          <li><span>Main pages that nothing on the site links to</span></li>
+          <li><span>A phone number link that doesn&#39;t dial</span></li>
+          <li><span>Slow on a phone</span></li>
+          <li><span>No prices, no booking, no reply time</span></li>
+          <li><span>No privacy policy or cookie consent</span></li>
+          <li><span>Ads showing for other towns and competitors&#39; names</span></li>
+          <li><span>Google Ads, Search Console or the domain in the agency&#39;s name, not yours</span></li>
+        </ul>
+        <p>If any of these are true for your site, fix them before you spend another pound on ads.</p>
+      </div>
+
       <div class="post-note reveal">
-        <p>Written 7 December 2026 by Mosa, founder of Tradeworks Digital. Business figures come from our own reviews of each site, Google Search Console and Google Ads accounts, anonymised.</p>
-        <p>Sources: <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet investor relations, Q4 and full-year 2025 results</a> · <a href="https://support.google.com/google-ads/answer/156066" target="_blank" rel="noopener">Google Ads Help, about ad quality</a> · <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener">Google Ads Help, about Quality Score</a> · <a href="https://support.google.com/google-ads/answer/6167130" target="_blank" rel="noopener">Google Ads Help, using Quality Score to improve performance</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">Google Search Central, sitemaps</a> · <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Google, how local ranking works</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance" target="_blank" rel="noopener">Chrome for Developers, Modern Web Guidance</a></p>
+        <p>Written 7 December 2026 by Mosa, founder of Tradeworks Digital. Examples come from sites we&#39;ve reviewed, with all client details left out.</p>
+        <p>Sources: <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet investor relations, Q4 and full-year 2025 results</a> · <a href="https://support.google.com/google-ads/answer/156066" target="_blank" rel="noopener">Google Ads Help, about ad quality</a> · <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener">Google Ads Help, about Quality Score</a> · <a href="https://support.google.com/google-ads/answer/6167130" target="_blank" rel="noopener">Google Ads Help, using Quality Score to improve performance</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">Google Search Central, sitemaps</a> · <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Google, how local ranking works</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance" target="_blank" rel="noopener">Chrome for Developers, Modern Web Guidance</a> · <a href="https://cardealer5.co.uk/faqs.php" target="_blank" rel="noopener">Car Dealer 5, FAQs</a> · <a href="https://www.gohighlevel.com/" target="_blank" rel="noopener">HighLevel</a> · <a href="https://w3techs.com/technologies/details/cm-wordpress" target="_blank" rel="noopener">W3Techs, WordPress usage</a></p>
       </div>
     </div>
   </section>
