@@ -267,6 +267,11 @@
   .out::before{left:-28px;}
   @media (max-width:900px){ .bucket{gap:34px; margin-top:34px;} .out::before{left:50%; top:-28px;} .flow{gap:30px;} .flow .node:not(:last-child)::after{bottom:-26px;} }
   .prose p.pull{font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:clamp(1.5rem,3.2vw,2.125rem); line-height:1.15; color:var(--ink); border-left:4px solid var(--orange); border-radius:0; padding:6px 0 6px 18px; margin:30px 0 16px; text-wrap:balance;}
+  .in-short{border:1.5px solid var(--ink); border-radius:8px; background:var(--paper); padding:18px 22px; margin-bottom:8px; max-width:720px;}
+  .in-short-h{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-dark); margin:0 0 8px;}
+  .in-short ul{margin:0; padding-left:20px;}
+  .in-short li{margin:4px 0; color:var(--ink-soft);}
+  .in-short li::marker{color:var(--orange);}
   .rvo .tsub{display:block; font-weight:400; font-size:0.875rem; color:var(--grey); margin-top:4px;}
   .rvo.lpe tbody th{width:20%;}
   .rvo.lpe td:last-child{font-style:italic;}
@@ -344,6 +349,7 @@
     <div class="wrap">
       <a href="work.html" class="tlink back-link">← All work and posts</a>
       <div style="margin-top:10px;"><span class="eyebrow">Guide · Google ads · December 2026</span></div>
+      <p class="read-time" style="margin:6px 0 0;font-size:0.8125rem;color:var(--grey);">7 min read</p>
       <h1>Google Ads not working? Fix your <em>website</em> first.</h1>
       <p class="lede">Paying for ads with a broken website is filling a leaking bucket. Here&#39;s what Google digital marketing actually is, how Google makes its money and decides who gets seen, and what we keep finding when we look under the bonnet of local business websites.</p>
     </div>
@@ -351,6 +357,15 @@
 
   <section class="post">
     <div class="wrap">
+      <aside class="in-short reveal" aria-label="In short">
+        <p class="in-short-h">In short</p>
+        <ul>
+          <li>Ads only buy the visit. Your website decides whether that visit turns into a call.</li>
+          <li>A slow or broken site loses the visitor and can make every click cost more.</li>
+          <li>Fix the basics and know your numbers before you spend more on ads.</li>
+        </ul>
+      </aside>
+
       <div class="prose reveal">
         <h2>What &ldquo;Google digital marketing&rdquo; means</h2>
         <p>Strip away the jargon and there are only two ways a local business shows up on Google.</p>
@@ -401,10 +416,9 @@
 
       <div class="prose reveal">
         <h2>How Google decides who gets seen</h2>
-        <p>Google uses its algorithms to sort millions of pages and ads for every search. You can&#39;t see the code, but Google publishes what it looks for, and the two halves of the page work in a similar way.</p>
-        <p><b>Free results</b> go through three steps. Google has to <b>find</b> your pages (it follows links and reads your sitemap, the list of pages you hand it), decide to <b>keep</b> them in its index, and then <b>rank</b> them against everyone else. Miss the first step and the other two never happen.</p>
-        <p><b>Paid results</b> go through an auction. Google says it uses ad quality when it works out where your ad appears, and that higher ad quality generally means better positions at a lower cost. One of the three parts of ad quality is <b>landing page experience</b>: how relevant and useful the page is to the person who clicked. Google&#39;s own advice for improving it includes making the page work well on a phone and load quickly.</p>
-        <p>So a poor website doesn&#39;t just lose the visitor. It can make every click cost more in the first place.</p>
+        <p>Google&#39;s algorithms sort pages and ads for every search. You can&#39;t see the code, but Google publishes what it looks for.</p>
+        <p><b>Free results:</b> Google has to <b>find</b> your pages (through links and your sitemap), <b>keep</b> them in its index, then <b>rank</b> them. Miss the first step and the other two never happen.</p>
+        <p><b>Paid results:</b> an auction. Google says higher ad quality generally means a better position at a lower cost, and one of its three parts is <b>landing page experience</b>, the page people land on. So a poor website doesn&#39;t just lose the visitor. It can make every click cost more.</p>
       </div>
 
       <div class="reveal">
@@ -416,16 +430,16 @@
           <table class="rvo lpe">
             <thead><tr><th scope="col">What Google looks at</th><th scope="col">Basic technical terms</th><th scope="col">In everyday terms</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Relevance</th><td>The page matches the ad and the search. Someone who searched &ldquo;boiler repair Leeds&rdquo; and clicked a boiler repair ad lands on a boiler repair page, not the homepage.</td><td>You asked for an ice cream and got handed a sandwich. You&#39;d walk off.</td></tr>
-              <tr><th scope="row">Useful, original content</th><td>The page answers the question: what you do, where, roughly how much, and how to book. Not copied or thin.</td><td>The shop has the toy you came for, with the price on it.</td></tr>
-              <tr><th scope="row">Trust</th><td>It&#39;s clear who the business is: name, contact details, reviews, a privacy policy, no misleading claims.</td><td>You can see the shopkeeper&#39;s name above the door, so you know it&#39;s a real shop.</td></tr>
-              <tr><th scope="row">Works on a phone</th><td>The layout fits the screen, text is readable without zooming, buttons are big enough to tap.</td><td>The door is the right size for you to walk through.</td></tr>
-              <tr><th scope="row">Loads fast</th><td>The main content appears within a few seconds on mobile data. Heavy images and too many plug-ins slow it down.</td><td>If the shop door takes ages to open, you go next door.</td></tr>
-              <tr><th scope="row">Easy to act on</th><td>The call button, quote form and booking are easy to find and work. Nothing pops up and blocks the page.</td><td>The till is right at the front, so you can pay and go home happy.</td></tr>
+              <tr><th scope="row">Relevance</th><td>The page matches the ad and the search: a &ldquo;boiler repair Leeds&rdquo; ad lands on a boiler repair page, not the homepage.</td><td>You asked for an ice cream and got handed a sandwich. You&#39;d walk off.</td></tr>
+              <tr><th scope="row">Useful, original content</th><td>What you do, where, roughly how much, and how to book. Not copied or thin.</td><td>The shop has the toy you came for, with the price on it.</td></tr>
+              <tr><th scope="row">Trust</th><td>Name, contact details, reviews and a privacy policy. No misleading claims.</td><td>You can see the shopkeeper&#39;s name above the door, so you know it&#39;s a real shop.</td></tr>
+              <tr><th scope="row">Works on a phone</th><td>Fits the screen, readable without zooming, buttons big enough to tap.</td><td>The door is the right size for you to walk through.</td></tr>
+              <tr><th scope="row">Loads fast</th><td>Main content appears within a few seconds on mobile data.</td><td>If the shop door takes ages to open, you go next door.</td></tr>
+              <tr><th scope="row">Easy to act on</th><td>Call button, quote form and booking easy to find and working. No pop-ups in the way.</td><td>The till is right at the front, so you can pay and go home happy.</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="prose"><p class="stat-note"><b>How Google checks it:</b> its systems visit the page, including its own crawlers, and look at how real visitors behave on it. Google doesn&#39;t publish the exact formula (which makes sense: Google Search and other ads brought in over $63 billion in the last three months of 2025 alone, according to <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet&#39;s Q4 2025 results</a>, so if the rules were public, people would game them). It only gives you the rating and its advice on what to improve.</p></div>
+        <div class="prose"><p class="stat-note"><b>How Google checks it:</b> its systems visit the page and look at how real visitors behave on it. Google doesn&#39;t publish the exact formula (which makes sense: Google Search and other ads brought in over $63 billion in the last three months of 2025 alone, according to <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet&#39;s Q4 2025 results</a>, so if the rules were public, people would game them). It only gives you the rating and its advice on what to improve.</p></div>
       </div>
 
       <figure class="dg reveal" aria-labelledby="dg2-t">
@@ -454,29 +468,32 @@
 
       <div class="prose reveal">
         <h2>What we keep finding under the bonnet</h2>
-        <p>We review local business websites and the money going into them. The details stay private, but the same three problems come up again and again.</p>
-
+        <p>We review local business websites and the money going into them. The same three problems come up again and again.</p>
         <h3>1. Google can&#39;t find the pages that matter</h3>
-        <p>No sitemap submitted. The main service pages missing from Google, because nothing on the site links to them, while old copies of the same pages still get all the links. Several near-identical pages for one service, competing with each other. Pages that return &ldquo;not found&rdquo;. Meanwhile the business is paying for ads every month to send people to that same site.</p>
-
+        <p>No sitemap, main service pages that nothing links to, duplicates competing with each other, and pages that return &ldquo;not found&rdquo;, while ads keep sending people to the same site.</p>
         <h3>2. The site is rented, slow, or both</h3>
-        <p>Sites on rented platforms or heavy page builders that take 5 to 10 seconds to load on a phone. Stock, leads and photos held inside someone else&#39;s system, so moving means rebuilding and redirecting every old web address by hand, or losing what Google has already indexed.</p>
-
+        <p>Rented platforms and heavy page builders that take 5 to 10 seconds to load on a phone, with your stock, leads and photos held in someone else&#39;s system.</p>
         <h3>3. Nobody who was paid to look actually looked</h3>
-        <p>In each case someone was being paid every month: a website provider, a platform or an ads manager. The basics still weren&#39;t done.</p>
-        <p>In our experience, a lot of marketing agencies are set up to run ads, not to fix websites. Spending the budget is easy to report on. Finding out why the main pages aren&#39;t on Google takes technical work, and when results don&#39;t come, the algorithm gets the blame.</p>
+        <p>Someone was paid every month, but the basics still weren&#39;t done. In our experience, a lot of marketing agencies are set up to run ads, not to fix websites, and when results don&#39;t come, the algorithm gets the blame.</p>
       </div>
 
       <div class="reveal">
+        <div class="prose">
+          <h2>Basic mistakes we&#39;ve seen</h2>
+          <p>Each of these costs you visits, enquiries or ad money. Ask whoever runs your marketing to show you where you stand on every row.</p>
+        </div>
         <div class="rvo-scroll">
           <table class="rvo">
-            <thead><tr><th scope="col">Problem</th><th scope="col">What it costs you</th><th scope="col">The fix</th></tr></thead>
+            <thead><tr><th scope="col">Mistake</th><th scope="col">What it costs you</th><th scope="col">The fix</th></tr></thead>
             <tbody>
               <tr><th scope="row">No sitemap</th><td>Google may never find some of your pages</td><td class="own">Create a sitemap and submit it in Search Console</td></tr>
               <tr><th scope="row">Broken pages (404s)</th><td>Visitors and Google hit dead ends; old links lose their value</td><td class="own">Redirect every old address to the right page</td></tr>
-              <tr><th scope="row">Duplicate pages</th><td>Your own pages compete; Google picks the wrong one or none</td><td class="own">Keep one page per service, redirect the rest</td></tr>
+              <tr><th scope="row">Duplicate or orphaned pages</th><td>Your own pages compete; Google picks the wrong one or none</td><td class="own">One page per service, linked from your menus; redirect the rest</td></tr>
               <tr><th scope="row">Slow on phones</th><td>Visitors leave; paid clicks are wasted and can cost more</td><td class="own">Speed up the site, or rebuild it</td></tr>
-              <tr><th scope="row">No price or booking</th><td>The visitor rings someone who answers the question</td><td class="own">Add prices, booking and a clear call button</td></tr>
+              <tr><th scope="row">No price, booking or reply time</th><td>The visitor rings someone who answers the question</td><td class="own">Add prices, booking and a clear call button that dials</td></tr>
+              <tr><th scope="row">No privacy policy or cookie consent</th><td>Less trust from visitors and from Google&#39;s ad checks</td><td class="own">Add both, written for your business</td></tr>
+              <tr><th scope="row">Ads on the wrong searches</th><td>Budget spent on other towns and competitors&#39; names</td><td class="own">Tighten areas and keywords, block the wasted searches</td></tr>
+              <tr><th scope="row">Accounts in someone else&#39;s name</th><td>Your Google Ads, Search Console or domain can be held back if you leave</td><td class="own">Get them moved into your own name</td></tr>
             </tbody>
           </table>
         </div>
@@ -496,21 +513,8 @@
 
       <div class="prose reveal">
         <h2>How we check every site</h2>
-        <p>Google&#39;s rules change, and web code ages fast. So we don&#39;t build from habit. Before any site goes live, we check it against <b>Modern Web Guidance</b>, a set of best-practice guides from the Google Chrome team, backed by Microsoft Edge&#39;s team too. It covers speed, accessibility, security, forms and how pages behave on phones, and it&#39;s kept up to date as browsers change.</p>
-        <p>We go through each guide that applies to a trade website, fix what it finds, and then test: Google&#39;s own speed test, accessibility checks, every link, the forms, and how the site looks with large text.</p>
-        <p>Then we test it in person on real devices: Android phones, laptops and more, not just simulated screens. Real customers use real phones, so that&#39;s where we check it. It&#39;s the same process every time, so no site goes out with the basics missing.</p>
-      </div>
-
-      <div class="prose reveal">
-        <h2>Five questions to ask whoever runs your marketing</h2>
-        <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Has my sitemap been submitted, and are all my main pages on Google?</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Do any of my pages return &ldquo;not found&rdquo;?</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>What&#39;s my mobile speed score, and what&#39;s being done about it?</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>How many real calls and enquiries did last month&#39;s ad spend bring in, and what did each one cost?</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Whose name are my Google Ads, Search Console and domain accounts in?</span></li>
-        </ul>
-        <p>If the answers are vague, that tells you something. A good company will show you the numbers.</p>
+        <p>Google&#39;s rules change and web code ages fast, so before any site goes live we check it against <b>Modern Web Guidance</b>, a set of best-practice guides from the Google Chrome team, backed by Microsoft Edge&#39;s team too. It covers speed, accessibility, security, forms and how pages behave on phones, and it&#39;s kept up to date as browsers change.</p>
+        <p>We go through each guide that applies, fix what it finds, then test: Google&#39;s own speed test, accessibility checks, every link and form, and then in person on real devices, Android phones, laptops and more, not just simulated screens.</p>
       </div>
 
       <div class="reveal">
@@ -530,29 +534,11 @@
         </div>
       </div>
 
-      <div class="prose reveal">
-        <h2>Basic mistakes we&#39;ve seen</h2>
-        <p>These are basic, but each one costs you visits, enquiries or ad money.</p>
-        <ul class="ticks miss">
-          <li><span>No sitemap submitted to Google</span></li>
-          <li><span>Pages that return &ldquo;not found&rdquo; (404)</span></li>
-          <li><span>Duplicate pages for the same service</span></li>
-          <li><span>Main pages that nothing on the site links to</span></li>
-          <li><span>A phone number link that doesn&#39;t dial</span></li>
-          <li><span>Slow on a phone</span></li>
-          <li><span>No prices, no booking, no reply time</span></li>
-          <li><span>No privacy policy or cookie consent</span></li>
-          <li><span>Ads showing for other towns and competitors&#39; names</span></li>
-          <li><span>Google Ads, Search Console or the domain in the agency&#39;s name, not yours</span></li>
-        </ul>
-        <p>If any of these are true for your site, fix them before you spend another pound on ads.</p>
-      </div>
-
       <div class="reveal">
         <div class="prose">
           <h2>Know your numbers before you spend</h2>
-          <p>Fixing the website stops the leak. The next question is how much each customer is worth to you, and how much you can afford to pay to win one. Without that, any ad budget is a guess.</p>
-          <p>Alex Hormozi, who built and invests in a portfolio of businesses and talks about this on his podcast <i>The Game</i>, calls the comparison between the two numbers &ldquo;the ratio that runs everything&rdquo;. His advice is to get that ratio steady before you scale up your ad spend.</p>
+          <p>Fixing the website stops the leak. Next: what is a customer worth to you, and what can you afford to pay to win one? Without that, any ad budget is a guess.</p>
+          <p>Investor Alex Hormozi calls the comparison of those two numbers &ldquo;the ratio that runs everything&rdquo; on his podcast <i>The Game</i>, and advises getting it steady before you scale up ad spend.</p>
         </div>
         <div class="rvo-scroll">
           <table class="rvo">
