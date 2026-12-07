@@ -101,22 +101,31 @@
   if (bar) {
     var book = document.getElementById('book');
     var bookVisible = false;
-    // Stays up once you're past the first screen, scrolling either way; hides only while the booking section is on screen.
-    // Safari on iPhone: the toolbar grows and shrinks while scrolling, so measure with the layout viewport (steady),
-    // ignore the bounce past the top, and never switch again until the slide has finished (no flicker).
-    var shown = false, lockedUntil = 0, ticking = false, LOCK_MS = 320;
+    // Shown once you're past the first screen; hidden while the booking section is on screen
+    // or while a form field has focus (on iPhone the keyboard would otherwise leave the bar floating mid-screen).
+    // A short lock stops it flickering while the iPhone toolbar grows and shrinks.
+    var shown = false, lockedUntil = 0, ticking = false, retry = 0, LOCK_MS = 200;
+    function typing() {
+      var a = document.activeElement;
+      return !!(a && a.matches && a.matches('input, textarea, select'));
+    }
     function update() {
       ticking = false;
       var vh = document.documentElement.clientHeight;
       var y = Math.max(window.scrollY, 0);
-      var want = y > vh * 0.6 && !bookVisible;
+      var want = y > vh * 0.6 && !bookVisible && !typing();
       if (want === shown) return;
       var now = Date.now();
-      if (now < lockedUntil) { setTimeout(onScroll, lockedUntil - now); return; }
+      if (now < lockedUntil) {
+        if (!retry) retry = setTimeout(function () { retry = 0; onScroll(); }, lockedUntil - now);
+        return;
+      }
       shown = want; lockedUntil = now + LOCK_MS;
       bar.classList.toggle('is-shown', shown);
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    document.addEventListener('focusin', onScroll);
+    document.addEventListener('focusout', onScroll);
     if (book && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         bookVisible = entries[0].isIntersecting;
