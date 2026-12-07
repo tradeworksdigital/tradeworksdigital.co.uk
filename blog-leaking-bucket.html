@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZiOa55It14nsoHtOd8aW+Wl+EVnmyFcN3dk/f5ePjhc=' 'sha256-xMEne5xSNlgeOligOATNEvyFpyN5H3HG/E/qDyG8S5Y=' https://app.cal.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://crm.tradeworksdigital.co.uk https://app.cal.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://app.cal.com; form-action 'self' https://crm.tradeworksdigital.co.uk; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="text-scale" content="scale">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<title>Google Ads and a Broken Website: The Leaking Bucket | Tradeworks Digital</title>
+<meta name="description" content="What Google digital marketing is, how Google's ad business and algorithms decide who gets seen, and why ad spend leaks away when the website basics are broken.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1C2024">
+<link rel="canonical" href="https://www.tradeworksdigital.co.uk/blog-leaking-bucket.html">
+<link rel="icon" type="image/svg+xml" href="favicon-circle.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-circle-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-circle-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tradeworks Digital">
+<meta property="og:title" content="Google Ads and a Broken Website: The Leaking Bucket | Tradeworks Digital">
+<meta property="og:description" content="What Google digital marketing is, how Google's ad business and algorithms decide who gets seen, and why ad spend leaks away when the website basics are broken.">
+<meta property="og:url" content="https://www.tradeworksdigital.co.uk/blog-leaking-bucket.html">
+<!-- Share image (4 Nov 2026): source is build-scripts/share-image/share.html, rendered at 1200×630. -->
+<meta property="og:image" content="https://www.tradeworksdigital.co.uk/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tradeworks Digital: a website that brings in the calls. Live in 5–7 days. Yours to keep.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.tradeworksdigital.co.uk/images/share.jpg">
+<meta name="twitter:title" content="Google Ads and a Broken Website: The Leaking Bucket | Tradeworks Digital">
+<meta name="twitter:description" content="What Google digital marketing is, how Google's ad business and algorithms decide who gets seen, and why ad spend leaks away when the website basics are broken.">
+<link rel="stylesheet" href="site.css?v=20261203">
+<style>
+
+  .page-hero{padding:72px 0 48px;}
+  .page-hero h1{font-size:clamp(2.125rem,4.6vw,3.375rem); margin:16px 0 18px; max-width:820px;}
+  .page-hero h1 em{font-style:normal; color:var(--orange);}
+  .page-hero p.lede{font-size:1.125rem; color:var(--ink-soft); max-width:640px;}
+  @media (max-width:860px){ .page-hero{padding:44px 0 32px;} }
+
+  .cta-band{background:var(--ink); color:var(--paper);}
+  .cta-band .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;}
+  .cta-band h2{font-size:clamp(1.625rem,3vw,2.25rem); max-width:620px;}
+  .cta-band p{color:rgba(246,243,236,.78); margin-top:10px; max-width:560px;}
+
+  .cs-facts{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border:1.5px solid var(--ink); border-radius:6px; overflow:hidden; margin-top:34px; background:var(--paper);}
+  .cs-facts div{padding:16px 18px; border-right:1px dashed var(--line);}
+  .cs-facts div:last-child{border-right:none;}
+  .cs-facts span{display:block; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; letter-spacing:.08em; color:var(--grey);}
+  .cs-facts b{display:block; margin-top:4px; font-size:1rem;}
+  .cs-shot{padding-top:0;}
+  .browser{background:var(--paper); border:1.5px solid var(--ink); border-radius:8px; overflow:hidden; box-shadow:10px 10px 0 var(--ink);}
+  .browser-bar{display:flex; gap:6px; padding:10px 12px; background:var(--ink);}
+  .browser-bar i{width:9px; height:9px; border-radius:50%; background:rgba(246,243,236,.35); display:block;}
+  .browser img{width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top;}
+  .shot-ph{aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; background:var(--paper-dim); font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.875rem; color:var(--grey); text-align:center; padding:20px;}
+  .cs-two{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  .cs-two h2{font-size:clamp(1.625rem,3vw,2.125rem); margin:14px 0 16px;}
+  .cs-two p{color:var(--ink-soft); font-size:1rem; margin-bottom:14px;}
+  .ticks{list-style:none; border-top:1.5px solid var(--ink);}
+  .ticks li{display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed var(--line); font-size:1rem;}
+  .ticks svg{width:16px; height:16px; flex-shrink:0; margin-top:3px; stroke:var(--orange);}
+  .built{background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .built-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .built-card{background:var(--paper); border:1.5px solid var(--ink); border-radius:6px; padding:28px 26px;}
+  .built-card h3{font-size:1.375rem; margin:10px 0 14px;}
+  .built-card .tag{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; color:var(--orange-dark);}
+  .results{width:100%; border-collapse:collapse; border:1.5px solid var(--ink); background:var(--paper); font-size:1rem;}
+  .results th, .results td{padding:14px 18px; text-align:left; border-bottom:1px dashed var(--line);}
+  .results thead th{background:var(--ink); color:var(--paper); font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em;}
+  .results td.after{font-weight:700;}
+  .results .up{color:#1F6B3A;}
+  .table-note{margin-top:12px; font-size:0.875rem; color:var(--grey);}
+  .stat-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:34px;}
+  .stat b.pending{color:var(--orange-dark); font-size:1.375rem;}
+  .stat{border:1.5px solid var(--ink); border-radius:6px; padding:20px 18px; background:var(--paper);}
+  .stat b{display:block; font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-weight:400; font-size:1.875rem; line-height:1;}
+  .stat span{display:block; margin-top:10px; font-size:0.875rem; color:var(--ink-muted);}
+  .quote-block{border-left:4px solid var(--orange); padding:6px 0 6px 26px; max-width:760px;}
+  .quote-block blockquote{font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:clamp(1.375rem,2.6vw,1.875rem); line-height:1.25;}
+  .quote-block p{margin-top:14px; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.875rem; color:var(--grey);}
+  @media (max-width:860px){
+    .cs-facts{grid-template-columns:1fr 1fr;}
+    .cs-facts div:nth-child(2){border-right:none;}
+    .cs-facts div:nth-child(-n+2){border-bottom:1px dashed var(--line);}
+    .cs-two, .built-grid{grid-template-columns:1fr; gap:24px;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .results{font-size:0.875rem;}
+    .results th, .results td{padding:12px 10px;}
+    .browser{box-shadow:6px 6px 0 var(--ink);}
+  }
+
+
+  /* ---------- 14 Nov: deeper case study ---------- */
+  .found{padding-top:24px;}
+  .found-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px;}
+  .found-card{background:var(--paper); border:1.5px solid var(--ink); border-radius:6px; padding:24px 24px 22px;}
+  .found-card .tag{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; color:var(--orange-dark);}
+  .found-card h3{font-size:1.125rem; margin:10px 0 8px; font-family:'Inter','Inter Fallback',sans-serif; font-weight:800;}
+  .found-card p{color:var(--ink-soft); font-size:1rem;}
+  .found-card code{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.875rem; background:var(--paper-dim); padding:1px 5px; border-radius:3px; overflow-wrap:anywhere;}
+  .ph{margin:0;}
+  .ph-frame{border:1.5px solid var(--ink); border-radius:20px; overflow:hidden; background:#111; box-shadow:6px 6px 0 rgba(28,32,36,.14);}
+  .ph-frame img{display:block; width:100%; height:auto; aspect-ratio:600/1299;}
+  .ph figcaption{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; color:var(--grey); margin-top:10px; letter-spacing:.04em;}
+  .ph.after .ph-frame{border-color:var(--orange); box-shadow:6px 6px 0 rgba(232,93,44,.22);}
+  .ph.after figcaption{color:var(--orange-dark); font-weight:600;}
+  .side{background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .pairs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px;}
+  .pair h3{font-size:1.125rem; font-family:'Inter','Inter Fallback',sans-serif; font-weight:800; margin-bottom:12px;}
+  .pair-ph{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .journey{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .j-col{background:var(--paper); border:1.5px solid var(--ink); border-radius:6px; padding:24px; display:flex; flex-direction:column; gap:16px;}
+  .j-col.after{border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,93,44,.10);}
+  .j-head .tag{display:block; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; color:var(--grey);}
+  .j-col.after .j-head .tag{color:var(--orange-dark);}
+  .j-head b{display:block; font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:clamp(1.375rem,2.4vw,1.75rem); margin-top:6px; line-height:1.15;}
+  .j-steps{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;}
+  .j-steps li{display:flex; gap:12px; align-items:flex-start; font-size:1rem; line-height:1.45;}
+  .j-steps .n{flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--paper); display:inline-flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600;}
+  .j-col.after .j-steps .n{background:var(--orange);}
+  .j-steps li.extra .n, .j-steps li.type .n{background:var(--paper-dim); color:var(--ink); border:1px dashed var(--grey);}
+  .j-steps li.type{font-weight:600;}
+  .j-msg{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.875rem; background:#E7F4EA; color:#14532D; border-radius:10px; padding:12px 14px;}
+  .j-shot{max-width:220px;}
+  .j-bars{margin-top:28px; border:1.5px solid var(--ink); border-radius:6px; padding:20px 22px; background:var(--paper);}
+  .j-bars-h{font-weight:700; margin-bottom:12px;}
+  .bar-row{display:grid; grid-template-columns:64px 1fr 56px; gap:12px; align-items:center; margin-top:8px; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.875rem;}
+  .bar{height:14px; background:var(--paper-dim); border-radius:7px; overflow:hidden;}
+  .bar i{display:block; height:100%; background:var(--grey); border-radius:7px;}
+  .bar-row.after .bar i{background:var(--orange);}
+  .bar-row b{text-align:right;}
+  .admin-wrap{background:var(--paper-dim); border-top:1px solid var(--line);}
+  .admin-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px 24px;}
+  .admin-grid .ph figcaption{font-family:inherit; font-size:0.875rem; letter-spacing:0; color:var(--ink-soft); line-height:1.5;}
+  .admin-grid .ph figcaption b{display:block; color:var(--ink); font-size:1rem; margin-bottom:2px;}
+  .admin-grid .ph-frame img{aspect-ratio:600/1000; object-fit:cover; object-position:top;}
+  .admin-desk{margin:40px 0 0; max-width:820px;}
+  .admin-desk figcaption{font-size:0.875rem; color:var(--grey); margin-top:14px;}
+  .admin-desk .browser img{aspect-ratio:auto; height:auto;}
+  @media (max-width:1000px){ .pairs{grid-template-columns:1fr; max-width:520px;} .admin-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:760px){ .found-grid, .journey{grid-template-columns:1fr;} .j-shot{max-width:180px;} }
+  @media (max-width:480px){ .admin-grid{grid-template-columns:1fr 1fr; gap:22px 14px;} .admin-grid .ph figcaption{font-size:0.875rem;} }
+
+  .cs-sum{padding-top:8px;}
+  .sum-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px;}
+  .sum{border:1.5px solid var(--ink); border-radius:6px; background:var(--paper); padding:18px;}
+  .sum b{display:block; font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:clamp(1.375rem,2.4vw,1.875rem); color:var(--orange-dark); line-height:1.1;}
+  .sum span{display:block; margin-top:6px; font-size:0.875rem; color:var(--ink-soft);}
+  .sum-pair{display:grid; grid-template-columns:minmax(0,420px) 1fr; gap:40px; align-items:center; margin-top:40px;}
+  .sum-copy h2{font-size:clamp(1.5rem,2.8vw,2rem); margin-bottom:12px;}
+  .sum-copy p{color:var(--ink-soft); margin-bottom:18px; max-width:520px;}
+  .sum-copy .small-note{font-size:0.875rem; color:var(--grey); margin-top:14px;}
+  .diary-band{padding:28px 0; background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .diary-band .wrap{display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; justify-content:space-between;}
+  .diary-band .tlink{display:inline-flex; align-items:center; min-height:44px; font-weight:700;}
+  .moved{padding-top:24px;}
+  @media (max-width:900px){ .sum-grid{grid-template-columns:1fr 1fr;} .sum-pair{grid-template-columns:1fr;} .sum-pair .pair-ph{max-width:420px;} }
+
+  .post{padding-top:8px;}
+  .post .wrap{display:grid; gap:44px;}
+  .post .wrap > *{min-width:0;}
+  .prose{max-width:680px;}
+  .prose h2{font-size:clamp(1.375rem,2.6vw,1.875rem); margin-bottom:12px; text-wrap:balance;}
+  .prose p{color:var(--ink-soft); margin-bottom:14px;}
+  .prose ul{margin:0 0 14px; padding-left:20px; color:var(--ink-soft);}
+  .prose li{margin-bottom:6px;}
+  .prose ul.ticks{padding-left:0; margin-bottom:16px;}
+  .prose ul.ticks li{margin-bottom:0;}
+  .prose a{font-weight:700;}
+  .rvo-scroll{overflow-x:auto; border:1.5px solid var(--ink); border-radius:6px; background:var(--paper);}
+  .rvo{width:100%; min-width:560px; border-collapse:collapse; font-size:1rem;}
+  .rvo th,.rvo td{padding:14px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);}
+  .rvo tr:last-child th,.rvo tr:last-child td{border-bottom:0;}
+  .rvo thead th{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; letter-spacing:.06em; text-transform:uppercase; background:var(--paper-dim);}
+  .rvo tbody th{font-weight:700; width:26%;}
+  .rvo td{color:var(--ink-soft);}
+  .rvo td.own{color:var(--ink); font-weight:600;}
+  .sum-box{border:1.5px solid var(--ink); border-radius:6px; background:var(--paper); padding:20px; max-width:680px;}
+  .sum-box .formula{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:1rem; padding:12px 14px; background:var(--paper-dim); border-radius:6px; margin:10px 0 14px;}
+  .sum-box p{color:var(--ink-soft); margin-bottom:10px;}
+  .sum-box p:last-child{margin-bottom:0;}
+  .post-note{font-size:0.875rem; color:var(--grey); max-width:680px;}
+  .sf-legal{display:inline-flex; gap:20px; flex-wrap:wrap;}
+
+  .post .prose h3{font-size:1.25rem; margin:28px 0 8px;}
+  .stat-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:20px 0 18px;}
+  .stat-card{border:1.5px solid var(--ink); border-radius:6px; background:var(--paper); padding:20px; min-width:0;}
+  .stat-card b{display:block; font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:clamp(2.125rem,4vw,2.75rem); line-height:1; color:var(--orange);}
+  .stat-card p{margin:12px 0 14px; font-size:1rem;}
+  .stat-card span{display:block; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; letter-spacing:.04em; color:var(--grey);}
+  @media (max-width:860px){ .stat-grid{grid-template-columns:1fr;} }
+  .post-note p + p{margin-top:8px;}
+  .post .prose h2:not(:first-child){margin-top:44px;}
+  .stat-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media (max-width:860px){ .stat-grid.two{grid-template-columns:1fr;} }
+
+  /* ---------- 7 Dec: leaking-bucket post diagrams ---------- */
+  .prose ol.steps{margin:0 0 14px; padding-left:22px; color:var(--ink-soft);}
+  .prose ol.steps li{margin-bottom:10px; padding-left:4px;}
+  .prose ol.steps li::marker{font-weight:800; color:var(--orange-dark);}
+  .dg{margin:0; border:1.5px solid var(--ink); border-radius:8px; background:var(--paper); padding:26px 24px 24px; box-shadow:8px 8px 0 rgba(28,32,36,.12);}
+  .dg-head{display:block; margin-bottom:20px;}
+  .dg-tag{display:block; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-dark);}
+  .dg-head b{display:block; font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-weight:400; font-size:clamp(1.25rem,2.4vw,1.625rem); margin-top:6px; line-height:1.2;}
+  .dg-sub{display:block; color:var(--grey); font-size:0.9375rem; margin-top:4px;}
+  .flow{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:26px;}
+  .flow .node{position:relative; border:1.5px solid var(--ink); border-radius:6px; padding:14px 14px 16px; background:var(--paper); min-width:0;}
+  .flow .node:not(:last-child)::after{content:"→"; position:absolute; right:-21px; top:50%; transform:translateY(-50%); font-weight:800; color:var(--orange); font-size:1.125rem;}
+  .flow .node .n{display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--ink); color:var(--paper); align-items:center; justify-content:center; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600;}
+  .flow .node b{display:block; margin:8px 0 4px; font-size:1rem;}
+  .flow .node > span:last-child{display:block; font-size:0.875rem; color:var(--ink-soft); line-height:1.45;}
+  .flow .node.g{background:var(--paper-dim);}
+  .flow .node.site{border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,93,44,.12);}
+  .flow .node.site .n{background:var(--orange);}
+  .bucket{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:26px; margin-top:26px; align-items:stretch;}
+  .leaks{border:1.5px dashed var(--orange); border-radius:6px; padding:16px 18px; background:rgba(232,93,44,.05);}
+  .leaks-h{font-weight:800; margin:0 0 8px;}
+  .leaks ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px 18px;}
+  .leaks li{position:relative; padding-left:18px; font-size:0.9375rem; color:var(--ink-soft); line-height:1.45;}
+  .leaks li::before{content:""; position:absolute; left:2px; top:.45em; width:8px; height:10px; background:var(--orange); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;}
+  .out{position:relative; border:1.5px solid var(--ink); border-radius:6px; padding:16px 18px; background:var(--ink); color:var(--paper); display:flex; flex-direction:column; justify-content:center;}
+  .out .dg-tag{color:var(--yellow,#F0B429);}
+  .out b{font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-weight:400; font-size:1.25rem; margin:6px 0 4px; line-height:1.2;}
+  .out > span:last-child{font-size:0.9375rem; color:rgba(246,243,236,.8);}
+  .out::before{content:"→"; position:absolute; left:-21px; top:50%; transform:translateY(-50%); font-weight:800; color:var(--orange); font-size:1.125rem;}
+  .g-top, .g-base{border:1.5px solid var(--ink); border-radius:6px; padding:14px 18px; text-align:center; max-width:560px; margin:0 auto; background:var(--paper-dim);}
+  .g-top b, .g-base b{display:block; font-size:1.0625rem;}
+  .g-top span, .g-base span{display:block; font-size:0.9375rem; color:var(--ink-soft); margin-top:4px;}
+  .g-base{background:var(--paper); border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,93,44,.12);}
+  .g-cols{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:30px 0;}
+  .g-cols::before, .g-cols::after{content:"↓"; position:absolute; left:50%; transform:translateX(-50%); font-weight:800; color:var(--orange); font-size:1.125rem; line-height:1;}
+  .g-cols::before{top:-25px;}
+  .g-cols::after{bottom:-25px;}
+  .g-col{border:1.5px solid var(--ink); border-radius:6px; padding:16px 18px;}
+  .g-col.paid{background:var(--paper-dim);}
+  .g-col-h{font-weight:800; margin:0 0 10px;}
+  .g-col-h span{font-weight:400; color:var(--grey);}
+  .g-steps{list-style:none; margin:0; padding:0; counter-reset:gs; display:flex; flex-direction:column; gap:8px;}
+  .g-steps li{counter-increment:gs; display:grid; grid-template-columns:26px 1fr; column-gap:10px; align-items:start;}
+  .g-steps li::before{content:counter(gs); grid-row:1 / span 2; width:24px; height:24px; border-radius:50%; background:var(--ink); color:var(--paper); display:inline-flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600;}
+  .g-col.paid .g-steps li::before{background:var(--orange);}
+  .g-steps b{font-size:1rem;}
+  .g-steps span{font-size:0.875rem; color:var(--ink-soft); line-height:1.45;}
+  @media (max-width:900px){
+    .dg{padding:20px 16px; box-shadow:5px 5px 0 rgba(28,32,36,.12);}
+    .flow{grid-template-columns:1fr; gap:22px;}
+    .flow .node:not(:last-child)::after{content:"↓"; right:auto; left:50%; top:auto; bottom:-21px; transform:translateX(-50%);}
+    .bucket{grid-template-columns:1fr; gap:22px; margin-top:22px;}
+    .leaks ul{grid-template-columns:1fr;}
+    .out::before{content:"↓"; left:50%; top:-21px; transform:translateX(-50%);}
+    .g-cols{grid-template-columns:1fr; gap:16px;}
+  }
+</style>
+<script src="site.js?v=20261203" defer></script>
+<script src="consent.js?v=20261203" defer></script>
+<style id="ux">
+  .btn{font-size:1rem;}
+  .btn-sm{min-height:44px; font-size:0.875rem;}
+  .sh-link,.sf-link{min-width:44px;}
+  .reviews-more .tlink,.work-more .tlink{display:inline-flex; align-items:center; min-height:44px;}
+  .doc > *{max-width:70ch;}
+  .table-note{max-width:75ch;}
+  .stars,.review-card .stars{color:#86600A;}
+  .hero > .wrap > p{max-width:70ch;}
+  .review-grid.two{max-width:none;}
+</style>
+<style id="design-v2">
+  /* Text links: like the footer links on desktop, a line slides in under the words on hover; touch screens keep a steady line */
+  .tlink{text-decoration:none; background:linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; background-origin:content-box; background-clip:content-box; transition:background-size var(--dur) var(--ease);}
+  .tlink::after{display:none;}
+  @media (hover:hover){ .tlink:hover, .tlink:focus-visible{background-size:100% 2px;} }
+  @media (hover:none){ .tlink{background-size:100% 2px;} }
+  .reviews-more .tlink, .work-more .tlink, .diary-band .tlink, .custom-band .tlink, .book-alt a.tlink, .job-card .tlink, .back-link.tlink{display:inline-block; min-height:0; padding:10px 0;}
+  /* Section heads: heading left, intro right on wide screens, so the intro uses the full width at a readable line length */
+  @media (min-width:980px){
+    .section-head{max-width:none; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); column-gap:64px; align-items:start;}
+    .section-head > .eyebrow{grid-column:1 / -1;}
+    .section-head > h2{grid-column:1; margin-bottom:0;}
+    .section-head > p{grid-column:2; margin:22px 0 0;}
+  }
+</style>
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}},{"not":{"selector_matches":"[rel~=nofollow], [download]"}}]},"eagerness":"moderate"}]}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Paying for Google ads with a broken website is filling a leaking bucket.", "description": "What Google digital marketing is, how Google's ad business and algorithms decide who gets seen, and why ad spend leaks away when the website basics are broken.", "image": "https://www.tradeworksdigital.co.uk/images/share.jpg", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Mosa", "jobTitle": "Founder", "worksFor": {"@type": "Organization", "name": "Tradeworks Digital"}}, "publisher": {"@type": "Organization", "name": "Tradeworks Digital", "url": "https://www.tradeworksdigital.co.uk/", "logo": {"@type": "ImageObject", "url": "https://www.tradeworksdigital.co.uk/android-chrome-512.png"}}, "mainEntityOfPage": "https://www.tradeworksdigital.co.uk/blog-leaking-bucket.html", "inLanguage": "en-GB"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap sh-nav" aria-label="Main">
+    <a href="/" class="sh-logo" aria-label="Tradeworks Digital, home">
+      <svg viewBox="0 0 160 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tradeworks Digital">
+        <rect x="0" y="8" width="8" height="36" fill="#E85D2C"/>
+        <text x="16" y="20" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16" fill="#F6F3EC" letter-spacing="2">TRADEWORKS</text>
+        <text x="14" y="44" font-family="Archivo Black, Arial, sans-serif" font-size="26" fill="#E85D2C" letter-spacing="-0.4">DIGITAL</text>
+      </svg>
+    </a>
+    <div class="sh-links" id="site-menu">
+      <a href="work.html" class="sh-link" aria-current="page">Work</a>
+      <a href="reviews.html" class="sh-link">Reviews</a>
+      <a href="about.html" class="sh-link">About</a>
+      <a href="contact.html" class="sh-link">Contact Us</a>
+      <a href="tel:+441224XXXXXX" class="sh-link sh-tel tel-slot" data-slot="Phone number"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>01224 XXX XXX</span></a>
+      <a href="/#book" class="btn btn-primary btn-sm">Book a Free Call <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <button type="button" class="sh-menu" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <a href="work.html" class="tlink back-link">← All work and posts</a>
+      <div style="margin-top:10px;"><span class="eyebrow">Guide · Google ads · December 2026</span></div>
+      <h1>Paying for Google ads with a broken website is filling a <em>leaking bucket</em>.</h1>
+      <p class="lede">What Google digital marketing actually is, how Google makes its money and decides who gets seen, and what we found when we looked under the bonnet of three local businesses.</p>
+    </div>
+  </section>
+
+  <section class="post">
+    <div class="wrap">
+      <div class="prose reveal">
+        <h2>What &ldquo;Google digital marketing&rdquo; means</h2>
+        <p>Strip away the jargon and there are only two ways a local business shows up on Google.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Free results.</b> The normal listings and the map. You don&#39;t pay per click. Google picks who shows up, based on your website and your Google Business Profile. Working on this is what people call SEO.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Paid results.</b> The ads marked &ldquo;Sponsored&rdquo;. You pay Google each time someone clicks, or for each lead with Local Services Ads.</span></li>
+        </ul>
+        <p>Here&#39;s the part most people miss: <b>both of them send people to the same place, your website.</b> An ad buys the visit. What happens next depends on the site. If it&#39;s slow, half-broken or doesn&#39;t answer the question, you&#39;ve paid for a visitor who leaves.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="prose"><h2>Advertising is Google&#39;s biggest business</h2><p>Google isn&#39;t a charity that happens to run ads. Ads are most of the money.</p></div>
+        <div class="stat-grid">
+          <div class="stat-card"><b>$402.8bn</b><p>Alphabet&#39;s revenue in 2025, the first year it passed $400 billion.</p><span>Alphabet, full-year 2025 results</span></div>
+          <div class="stat-card"><b>72%</b><p>of Alphabet&#39;s revenue in the last quarter of 2025 came from Google advertising: $82.3bn out of $113.8bn.</p><span>Alphabet, Q4 2025 results</span></div>
+          <div class="stat-card"><b>$63.1bn</b><p>from Search and other ads in that one quarter, up 17% on a year before.</p><span>Alphabet, Q4 2025 earnings call</span></div>
+        </div>
+        <div class="prose"><p class="stat-note">That&#39;s why this matters to a plumber, a cleaner or a car dealer. Google&#39;s ad business only works while searchers trust what it shows them, so it rewards ads and pages that give people what they searched for, and charges more for the ones that don&#39;t.</p></div>
+      </div>
+
+      <figure class="dg reveal" aria-labelledby="dg1-t">
+        <figcaption id="dg1-t" class="dg-head"><span class="dg-tag">Diagram 1</span><b>How the advertising business works</b><span class="dg-sub">Follow your money, step by step.</span></figcaption>
+        <ol class="flow">
+          <li class="node"><span class="n">1</span><b>You</b><span>Set a budget. Often pay an agency a monthly fee on top.</span></li>
+          <li class="node"><span class="n">2</span><b>The ads manager</b><span>Picks the searches, writes the ads, sets the bids.</span></li>
+          <li class="node g"><span class="n">3</span><b>Google&#39;s auction</b><span>Runs on every search. Ranks ads by your bid <i>and</i> ad quality, which includes your landing page.</span></li>
+          <li class="node"><span class="n">4</span><b>The click</b><span>Google is paid here, whether or not the visitor ever calls you.</span></li>
+          <li class="node site"><span class="n">5</span><b>Your website</b><span>The bucket. Every paid visit lands here.</span></li>
+        </ol>
+        <div class="bucket">
+          <div class="leaks">
+            <p class="leaks-h">Where the money leaks out</p>
+            <ul>
+              <li>Slow on a phone, so they leave before it loads</li>
+              <li>Broken pages and links</li>
+              <li>Service pages Google can&#39;t find</li>
+              <li>No price, no booking, no reply time</li>
+              <li>Ads showing for the wrong searches</li>
+            </ul>
+          </div>
+          <div class="out">
+            <span class="dg-tag">What&#39;s left</span>
+            <b>A phone call or an enquiry</b>
+            <span>The only part that pays you back.</span>
+          </div>
+        </div>
+      </figure>
+
+      <div class="prose reveal">
+        <h2>How Google decides who gets seen</h2>
+        <p>Google uses its algorithms to sort millions of pages and ads for every search. You can&#39;t see the code, but Google publishes what it looks for, and the two halves of the page work in a similar way.</p>
+        <p><b>Free results</b> go through three steps. Google has to <b>find</b> your pages (it follows links and reads your sitemap, the list of pages you hand it), decide to <b>keep</b> them in its index, and then <b>rank</b> them against everyone else. Miss the first step and the other two never happen.</p>
+        <p><b>Paid results</b> go through an auction. Google says it uses ad quality when it works out where your ad appears, and that higher ad quality generally means better positions at a lower cost. One of the three parts of ad quality is <b>landing page experience</b>: how relevant and useful the page is to the person who clicked. Google&#39;s own advice for improving it includes making the page work well on a phone and load quickly.</p>
+        <p>So a poor website doesn&#39;t just lose the visitor. It can make every click cost more in the first place.</p>
+      </div>
+
+      <figure class="dg reveal" aria-labelledby="dg2-t">
+        <figcaption id="dg2-t" class="dg-head"><span class="dg-tag">Diagram 2</span><b>Google&#39;s business and the rules it sets</b><span class="dg-sub">Both halves of the results page read your website.</span></figcaption>
+        <div class="g-top"><b>The searcher</b><span>Wants the right business, fast. If Google keeps showing bad results, they stop trusting it, and the ad money dries up.</span></div>
+        <div class="g-cols">
+          <div class="g-col">
+            <p class="g-col-h">Free results <span>· the algorithm</span></p>
+            <ol class="g-steps">
+              <li><b>Find</b><span>Follows links and your sitemap.</span></li>
+              <li><b>Keep</b><span>Skips duplicates and pages nothing links to.</span></li>
+              <li><b>Rank</b><span>Relevance, distance, reputation, helpful content, speed.</span></li>
+            </ol>
+          </div>
+          <div class="g-col paid">
+            <p class="g-col-h">Paid results <span>· the auction</span></p>
+            <ol class="g-steps">
+              <li><b>Bid</b><span>What you&#39;re willing to pay for the click.</span></li>
+              <li><b>Ad quality</b><span>Expected clicks, ad relevance and landing page experience.</span></li>
+              <li><b>Position and price</b><span>Better quality, better spot, lower cost.</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="g-base"><b>Your website</b><span>The thing both are judging. Fix it once and it helps the free results and the ads at the same time.</span></div>
+      </figure>
+
+      <div class="prose reveal">
+        <h2>What we found in three businesses</h2>
+        <p>We&#39;ve analysed three local businesses&#39; sites and the money going into them. We&#39;re not naming anyone. The numbers are real.</p>
+
+        <h3>Business 1: an exterior cleaning company</h3>
+        <p>A strong reputation with lots of five-star reviews, and spending around £2,700 a month on Google Ads. Here&#39;s what was underneath:</p>
+        <ul>
+          <li><b>No sitemap had been submitted to Google.</b></li>
+          <li>Its three main service pages <b>weren&#39;t on Google at all</b>. The site&#39;s own menus linked to old copies of those pages 43 times each, and to the new ones zero times. Some services had up to nine near-identical pages competing with each other.</li>
+          <li>Pages that returned &ldquo;not found&rdquo;.</li>
+          <li>A mobile speed score of 48 to 61 out of 100, with the main content taking 5 to 6 seconds to appear on a phone.</li>
+          <li>No prices, no booking, no reply-time promise.</li>
+        </ul>
+        <p>The result: Google showed the site about 64,500 times in three months, and 263 people clicked. That&#39;s 0.4%. In the ads, one campaign took 44% of the budget at about £100 per recorded conversion, while Local Services Ads, which barely use the website, came in at about £7. Another £139 went on searches for other towns and competitors&#39; names.</p>
+
+        <h3>Business 2: a used car dealer</h3>
+        <p>The site ran on a rented dealer platform. A mobile speed score of 48, about 10 seconds to load on a phone, and the stock, leads and photos all held inside someone else&#39;s system. Moving off it meant redirecting 87 old web addresses one by one, because every one of them would otherwise have turned into a broken page that Google had already indexed.</p>
+        <p>After the rebuild: a score of 98, 1.2 seconds to load, and every old address forwarding to its new page.</p>
+
+        <h3>Business 3: who was meant to catch this?</h3>
+        <p>The third pattern isn&#39;t one site. It&#39;s who was looking after them. In each case someone was being paid every month: a website provider, a platform, an ads manager. In the cleaning company&#39;s case, a monthly website fee and a separate person running the ads. Nobody had submitted the sitemap or noticed the main pages were missing from Google.</p>
+        <p>In our experience, a lot of marketing agencies are set up to run ads, not to fix websites. Spending the budget is easy to report on. Finding out why the main pages aren&#39;t on Google takes technical work, and when results don&#39;t come, the algorithm gets the blame.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="rvo-scroll">
+          <table class="rvo">
+            <thead><tr><th scope="col">Problem</th><th scope="col">What it costs you</th><th scope="col">Free to fix?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No sitemap</th><td>Google may never find some of your pages</td><td class="own">Yes, minutes</td></tr>
+              <tr><th scope="row">Broken pages (404s)</th><td>Visitors and Google hit dead ends; old links lose their value</td><td class="own">Yes, with redirects</td></tr>
+              <tr><th scope="row">Duplicate pages</th><td>Your own pages compete; Google picks the wrong one or none</td><td class="own">Yes, merge and redirect</td></tr>
+              <tr><th scope="row">Slow on phones</th><td>Visitors leave; paid clicks are wasted and can cost more</td><td>Sometimes; often needs a rebuild</td></tr>
+              <tr><th scope="row">No price or booking</th><td>The visitor rings someone who answers the question</td><td class="own">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose reveal">
+        <h2>Fix the bucket, then turn on the tap</h2>
+        <p>Ads aren&#39;t bad. They&#39;re a tap. If the bucket leaks, a bigger tap just means more water on the floor. This is the order we work in:</p>
+        <ol class="steps">
+          <li><b>Can Google find every page?</b> Sitemap submitted, no broken pages, old addresses redirected, no duplicates.</li>
+          <li><b>Is it fast on a phone?</b> That&#39;s where most of your customers are, and it&#39;s how Google tests you.</li>
+          <li><b>Does the page answer the question?</b> What you do, where, roughly what it costs, and a call button and a form that work.</li>
+          <li><b>Can you count real enquiries?</b> Not &ldquo;conversions&rdquo;, actual calls and forms, so you know what a pound of ads brings back.</li>
+          <li><b>Then add ads, slowly.</b> Start with the searches closest to a booking, in the areas you cover, and grow what pays.</li>
+        </ol>
+      </div>
+
+      <div class="prose reveal">
+        <h2>How we check every site</h2>
+        <p>Google&#39;s rules change, and web code ages fast. So we don&#39;t build from habit. Before any site goes live, we check it against <b>Modern Web Guidance</b>, a set of best-practice guides from the Google Chrome team, backed by Microsoft Edge&#39;s team too. It covers speed, accessibility, security, forms and how pages behave on phones, and it&#39;s kept up to date as browsers change.</p>
+        <p>We run its automatic scan, then go through each guide that applies to a trade website by hand, fix what it finds, and test again: Google&#39;s own speed test, accessibility checks, every link, the forms, and how it looks at phone size and with large text. It&#39;s the same check every time, so no site goes out with the basics missing.</p>
+      </div>
+
+      <div class="prose reveal">
+        <h2>Five questions to ask whoever runs your marketing</h2>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Has my sitemap been submitted, and are all my main pages on Google?</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Do any of my pages return &ldquo;not found&rdquo;?</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>What&#39;s my mobile speed score, and what&#39;s being done about it?</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>How many real calls and enquiries did last month&#39;s ad spend bring in, and what did each one cost?</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Whose name are my Google Ads, Search Console and domain accounts in?</span></li>
+        </ul>
+        <p>If the answers are vague, that tells you something. A good company will show you the numbers.</p>
+      </div>
+
+      <div class="post-note reveal">
+        <p>Written 7 December 2026 by Mosa, founder of Tradeworks Digital. Business figures come from our own reviews of each site, Google Search Console and Google Ads accounts, anonymised.</p>
+        <p>Sources: <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet investor relations, Q4 and full-year 2025 results</a> · <a href="https://support.google.com/google-ads/answer/156066" target="_blank" rel="noopener">Google Ads Help, about ad quality</a> · <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener">Google Ads Help, about Quality Score</a> · <a href="https://support.google.com/google-ads/answer/6167130" target="_blank" rel="noopener">Google Ads Help, using Quality Score to improve performance</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">Google Search Central, sitemaps</a> · <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Google, how local ranking works</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance" target="_blank" rel="noopener">Chrome for Developers, Modern Web Guidance</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band on-dark">
+    <div class="wrap reveal">
+      <div>
+<h2 style="margin-top:14px;">Spending on ads? Check the bucket first.</h2>
+        <p>Book a free 15-minute call and we&#39;ll tell you straight whether your website is leaking your ad budget.</p>
+      </div>
+      <a href="/#book" class="btn btn-primary">Book a Free Call <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap sf-grid">
+    <div class="sf-brand">
+      <svg viewBox="0 0 160 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tradeworks Digital">
+        <rect x="0" y="8" width="8" height="36" fill="#E85D2C"/>
+        <text x="16" y="20" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16" fill="#F6F3EC" letter-spacing="2">TRADEWORKS</text>
+        <text x="14" y="44" font-family="Archivo Black, Arial, sans-serif" font-size="26" fill="#E85D2C" letter-spacing="-0.4">DIGITAL</text>
+      </svg>
+      <p>Websites for UK trades. One flat price, live in 5–7 days, and you own the site and the code.</p>
+    </div>
+    <nav class="sf-col" aria-label="Footer">
+      <h2 class="sf-h">Pages</h2>
+      <ul>
+        <li><a href="work.html" class="sf-link">Work</a></li>
+        <li><a href="reviews.html" class="sf-link">Reviews</a></li>
+        <li><a href="about.html" class="sf-link">About</a></li>
+        <li><a href="contact.html" class="sf-link">Contact Us</a></li>
+        <li><a href="product.html" class="sf-link">Build Spec</a></li>
+      </ul>
+    </nav>
+    <div class="sf-col">
+      <h2 class="sf-h">Find us</h2>
+      <ul>
+        <li class="sf-plain">Aberdeen · UK-wide</li>
+        <li class="tel-slot" data-slot="Phone number"><a href="tel:+441224XXXXXX" class="sf-link">01224 XXX XXX</a></li>
+        <li><a href="mailto:mosa@tradeworksdigital.co.uk" class="sf-link">mosa@tradeworksdigital.co.uk</a></li>
+        <li class="sf-plain">Mon–Fri 8am–5pm · Sat 9am–1:30pm</li>
+        <li><a href="https://www.google.com/maps?cid=4431950925162973770" class="sf-link" target="_blank" rel="noopener">Find us on Google ↗</a></li>
+        <li><a href="https://g.page/r/CUqKTYzic4E9EBI/review" class="sf-link" target="_blank" rel="noopener">Leave a review ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap sf-bottom">
+    <span>Trade Works Digital Ltd · Company No. 17391710</span>
+    <span class="sf-legal"><a href="terms.html" class="sf-link">Terms</a> <a href="privacy-policy.html" class="sf-link">Privacy Policy</a> <a href="privacy-policy.html#cookies" class="sf-link" data-cookie-settings>Cookie settings</a> <a href="feedback.html" class="sf-link">Call feedback</a></span>
+  </div>
+</footer>
+
+<div class="m-cta" role="region" aria-label="Quick booking">
+  <a href="/#book" class="btn btn-primary">Book a Free Call <span class="arrow" aria-hidden="true">→</span></a>
+  <a href="tel:+441224XXXXXX" class="m-cta-mail tel-slot" data-slot="Phone" aria-label="Call us on 01224 XXX XXX"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a href="mailto:mosa@tradeworksdigital.co.uk" class="m-cta-mail" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+</div>
+
+<style id="mobile-v3">
+  /* --- 17 Nov mobile review --- */
+  .case-shot{display:block; width:100%; height:auto; border-radius:4px;}
+  .eyebrow + h1, .eyebrow + h2{margin-top:14px !important;}
+  .section-head h2{margin-bottom:14px !important;}
+  .section-head h2 + p{margin-top:0 !important;}
+  @media (max-width:760px){
+    .section-head{margin-bottom:32px !important;}
+    /* Phones: left-aligned body text (WCAG 1.4.8: no justified text), with balanced line breaks instead */
+    :where(main, section) p:not(.phone-cap):not(.book-note):not(.ps){text-align:left; -webkit-hyphens:manual; hyphens:manual; text-wrap:pretty;}
+  }
+  @media (max-width:760px){
+    section.cta-band{padding-top:48px !important;}
+    section.post, section.cta-band{padding-bottom:48px !important;}
+  }
+</style>
+
+<style id="mobile-v4">
+/* Overscroll past the footer (iPhone bounce, Chrome) shows the footer colour, not a cream block */
+html{background:#1C2024;} body{background:var(--paper);}
+@media (max-width:760px){
+  /* Cards and narrow columns: left-aligned (justify leaves big gaps under ~300px) */
+  :where(.case-body,.o-card,.text-bubble,.brand-strip,.p-step-body,.service,.founder-copy,.mission,.c-card,.stat-card,.found-card,.j-col,.j-bars,.review-card,.rev-card,.r-card,.faq-a,.book-side,.call-list,.meta) p,
+  :where(.case-body,.o-card,.service,.c-card,.stat-card,.found-card,.j-col) li,
+  .faq-a{text-align:left !important; -webkit-hyphens:manual !important; hyphens:manual !important;}
+
+  /* About: badge beside name and role, the story full width underneath */
+  .founder-row{grid-template-columns:56px 1fr !important; column-gap:14px !important; row-gap:0 !important; align-items:center !important;}
+  .founder-badge{width:56px !important; height:56px !important; grid-row:1 / span 2;}
+  .founder-badge span{font-size:1.5rem !important;}
+  .founder-copy{display:contents !important;}
+  .founder-copy .name{grid-column:2; align-self:end;}
+  .founder-copy .role{grid-column:2; align-self:start; margin-bottom:0 !important;}
+  .founder-copy > :not(.name):not(.role){grid-column:1 / -1;}
+  .founder-copy > .name + .role + *{margin-top:16px !important;}
+
+  /* Numbered steps: the number is its own small label above the title (clear space, nothing crowding it),
+     then the title, then the text, all on one left edge */
+  .p-step{display:grid !important; grid-template-columns:1fr !important; row-gap:0 !important;}
+  .p-step .p-step-body{display:block !important;}
+  .p-step .step-num{display:flex !important; align-items:baseline; gap:6px; margin:0 0 8px !important;}
+  .p-step .step-num .big{display:inline !important; margin:0 !important; font-size:1.125rem !important; line-height:1 !important; color:var(--orange-dark);}
+  .p-step .p-step-body > h3{margin:0 0 8px !important; min-height:0 !important; height:auto !important;}
+  .p-step .p-step-body > p{margin:0 !important;}
+  /* Hero buttons: too wide to sit side by side on a phone, so both full width, same size, stacked (main one first) */
+  .hero-ctas{display:grid !important; grid-template-columns:1fr !important; gap:12px !important;}
+  .hero-ctas .btn{width:100% !important; justify-content:center !important;}
+  /* All content buttons on phones: full width of their box, same height, text centred (one consistent button style) */
+  main .btn, section .btn{width:100% !important; justify-content:center !important; min-height:48px !important;}
+  /* Legal pages: left-aligned (long links and addresses leave big gaps when justified) */
+  .doc p, .doc li{text-align:left !important; -webkit-hyphens:manual !important; hyphens:manual !important;}
+  /* 404: space between the heading and the text */
+  .nf h1 + .lede{margin-top:16px !important;}
+  /* Tap targets: text links that act as buttons get the full 44px height */
+  .tlink.back-link, .book-alt .tlink, .book-alt span > .tlink, .contact-alt .tlink, p > .tlink:only-child{display:inline-flex !important; align-items:center; min-height:44px;}
+  /* Smallest labels at least 12px (hero results card) */
+  .proof-strip .wrap, .proof-strip .wrap *{font-size:0.75rem !important;}
+  .p-step .p-step-body > p{font-size:0.9375rem !important; line-height:1.55 !important;}
+  .hero [class*=lm-] span, .hero [class*=lm-], .lm-name{font-size:max(0.75rem, 1em) !important;}
+  /* Body copy in cards: 15px minimum on phones */
+  .why-card p, .text-bubble, .text-bubble p, .sum-grid p.sum-copy, p.sum-copy.sum-copy, .why-card{font-size:0.9375rem !important; line-height:1.55 !important;}
+  /* Case-study stat boxes (home + work): one per row, number and label on the same line, no wrapped numbers */
+  .case-stats{display:grid !important; grid-template-columns:1fr !important; gap:8px !important;}
+  .case-stats > *{display:flex !important; align-items:center !important; gap:12px !important; padding:12px 14px !important; min-height:0 !important;}
+  .case-stats b{white-space:nowrap !important; flex:0 0 auto; font-size:1.375rem !important; line-height:1.1 !important; min-width:5.2em;}
+  .case-stats span, .case-stats small, .case-stats p{margin:0 !important; line-height:1.3 !important;}
+}
+</style>
+</body>
+</html>
