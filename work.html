@@ -116,6 +116,9 @@
   .post-media.compare.stats{grid-template-columns:auto 1fr; align-items:stretch;}
   .post-media.compare.stats span{display:flex; align-items:center; text-decoration:none;}
   .post-media.compare.stats span.o{background:var(--ink); color:var(--orange); font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:1.375rem; font-weight:400; min-width:96px;}
+  .post-media.compare.stats{grid-template-columns:112px 1fr; grid-template-rows:repeat(3,58px); min-height:0;}
+  .post-media.compare.stats span.o{min-width:0;}
+  .post-card .post-body{background:#E6EDF2;}
   .post-body{padding:24px 26px 22px; display:flex; flex-direction:column; gap:12px; flex-grow:1;}
   .post-body h3{font-size:1.375rem; line-height:1.2;}
   .post-body p{color:var(--ink-muted); font-size:1rem;}
@@ -199,7 +202,7 @@
     <div class="wrap">
       <div class="work-tabs" role="tablist" aria-label="Work">
         <button type="button" class="work-tab" role="tab" id="tab-cases" aria-controls="panel-cases" aria-selected="true">Case studies <span class="count">1</span></button>
-        <button type="button" class="work-tab" role="tab" id="tab-blog" aria-controls="panel-blog" aria-selected="false" tabindex="-1">Blog <span class="count">2</span></button>
+        <button type="button" class="work-tab" role="tab" id="tab-blog" aria-controls="panel-blog" aria-selected="false" tabindex="-1">Blog <span class="count">3</span></button>
       </div>
       <div class="work-panel" role="tabpanel" id="panel-cases" aria-labelledby="tab-cases">
       <!-- FEATURED: the newest or strongest job. Swap it for a trade client once you have one. -->
@@ -242,10 +245,10 @@
              change the status line to "Read the post →", and add the page to sitemap.xml. -->
         <div class="blog-grid">
           <a href="gcc-build-diary.html" class="post-card lift">
-            <div class="post-media" aria-hidden="true">
-              <span class="pm-car"><i></i><b>STOCK LIST</b></span>
-              <span class="pm-car"><i></i><b>CAR PAGE</b></span>
-              <span class="pm-car dark"><i></i><b>ADMIN</b></span>
+            <div class="post-media compare stats" aria-hidden="true">
+              <span class="o">98</span><span>mobile speed score, up from 48</span>
+              <span class="o">2.7s</span><span>car photo on slow 4G, was 32s</span>
+              <span class="o">87/87</span><span>old links redirected</span>
             </div>
             <div class="post-body">
               <span class="case-tag">BUILD DIARY · CAR DEALER · 5 MIN READ</span>
