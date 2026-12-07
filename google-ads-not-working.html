@@ -259,6 +259,13 @@
   .g-steps li::before{content:none; display:none;}
   .g-steps b{display:block; margin-bottom:2px;}
   .g-steps span{display:block;}
+  .bucket{gap:36px; margin-top:28px;}
+  .leaks{padding:20px 22px;}
+  .leaks-h{margin-bottom:12px;}
+  .leaks ul{grid-template-columns:1fr; gap:10px;}
+  .out{padding:20px 22px;}
+  .out::before{left:-28px;}
+  @media (max-width:900px){ .bucket{gap:34px; margin-top:34px;} .out::before{left:50%; top:-28px;} .flow{gap:30px;} .flow .node:not(:last-child)::after{bottom:-26px;} }
   .rvo .tsub{display:block; font-weight:400; font-size:0.875rem; color:var(--grey); margin-top:4px;}
   .rvo.lpe tbody th{width:20%;}
   .rvo.lpe td:last-child{font-style:italic;}
@@ -401,7 +408,7 @@
 
       <div class="reveal">
         <div class="prose">
-          <h2>Landing page experience, in plain English</h2>
+          <h2>Landing page experience</h2>
           <p>Landing page experience is Google&#39;s rating of the page someone lands on after clicking your ad. Google rates it Above average, Average or Below average. Here&#39;s what it looks at, in basic technical terms and in everyday terms.</p>
         </div>
         <div class="rvo-scroll">
