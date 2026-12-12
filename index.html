@@ -560,7 +560,7 @@
   .lm-big > span{font-size:0.6875rem; line-height:1.3; color:rgba(246,243,236,.72);}
   .lm-bar{position:relative; height:6px; border-radius:3px; background:rgba(246,243,236,.12);}
   .lm-bar i, .lm-bar u{position:absolute; left:0; top:0; bottom:0; border-radius:3px;}
-  .lm-bar u{width:98%; background:var(--orange);}
+  .lm-bar u{width:100%; background:var(--orange);}
   .lm-bar i{width:48%; background:rgba(246,243,236,.45); z-index:1;}
   .lm-bl{display:flex; justify-content:space-between; font-size:0.6875rem; color:rgba(246,243,236,.6); margin:5px 0 10px;}
   .lm-foot{display:flex; justify-content:space-between; gap:8px; border-top:1px dashed rgba(246,243,236,.22); padding-top:9px; font-size:0.6875rem; color:rgba(246,243,236,.72);}
@@ -646,12 +646,12 @@
           </div>
         </figure></a>
         
-        <div class="mini-ticket results-card lm enter-2" aria-label="Granite City Cars, live monitor: mobile speed score 98 out of 100, up from 48. Enquiries for the first 30 days are due on 13 December.">
+        <div class="mini-ticket results-card lm enter-2" aria-label="Granite City Cars, live monitor: mobile speed score 100 out of 100, up from 48. Enquiries are tracked every month.">
           <div class="lm-top"><span class="pulse-dot"></span>LIVE MONITOR<span class="lm-name">GCC</span></div>
-          <div class="lm-big"><b><span data-count="98" data-from="48">98</span></b><span>/100<br>mobile speed</span></div>
+          <div class="lm-big"><b><span data-count="100" data-from="48">100</span></b><span>/100<br>mobile speed</span></div>
           <div class="lm-bar" aria-hidden="true"><i></i><u></u></div>
-          <div class="lm-bl" aria-hidden="true"><span>was 48</span><span>now 98</span></div>
-          <div class="lm-foot" data-slot="30-day enquiries"><span>30-day enquiries</span><b>due 13 Dec</b></div>
+          <div class="lm-bl" aria-hidden="true"><span>was 48</span><span>now 100</span></div>
+          <div class="lm-foot" data-slot="Enquiries"><span>Enquiries</span><b>tracked monthly</b></div>
         </div>
         <p class="phone-cap"><a href="granite-city-cars.html">LAST BUILD · GRANITE CITY CARS · READ THE CASE STUDY →</a></p>
       </div>
@@ -662,7 +662,7 @@
   <div class="proof-strip">
     <div class="wrap">
       <!-- SLOT: REVIEW COUNT — keep this number matching your Google Business Profile. -->
-      <a href="https://www.google.com/maps?cid=4431950925162973770" target="_blank" rel="noopener" data-slot="Review count">&#9733;&#9733;&#9733;&#9733;&#9733; 2 <span class="ps-d">Google </span>reviews ↗</a>
+      <a href="https://www.google.com/maps?cid=4431950925162973770" target="_blank" rel="noopener" data-slot="Review count">&#9733;&#9733;&#9733;&#9733;&#9733; 2&nbsp;<span class="ps-d">Google&nbsp;</span>reviews&nbsp;↗</a>
       <i class="ps-sep" aria-hidden="true">·</i>
       <span><span class="ps-d">Trade Works Digital Ltd &middot; </span>Co. No. 17391710</span>
       <i class="ps-sep" aria-hidden="true">·</i>
@@ -688,7 +688,7 @@
             <h3>Granite City Cars</h3>
             <p>Moved off a slow dealer platform to a fast site they own. Plus a system to run stock, leads and invoices from a phone.</p>
             <ul class="case-stats four reveal-stagger" data-slot="Confirm live PageSpeed score">
-              <li><b>48 → 98</b><span>Mobile speed score</span></li>
+              <li><b>48 → 100</b><span>Mobile speed score</span></li>
               <li><b>87 / 87</b><span>Old links redirected</span></li>
               <li><b>−50%</b><span>Photo weight per car</span></li>
               <li class="own-tile"><b>£0</b><span>To get their own data back</span></li>
@@ -1107,6 +1107,13 @@ html{background:#1C2024;} body{background:var(--paper);}
   .case-stats b{white-space:nowrap !important; flex:0 0 auto; font-size:1.375rem !important; line-height:1.1 !important; min-width:5.2em;}
   .case-stats span, .case-stats small, .case-stats p{margin:0 !important; line-height:1.3 !important;}
 }
+</style>
+<style id="design-dec12">
+  /* Hero trust lines: a step bigger and darker, they're key selling points */
+  .hero .trust-row{font-size:0.8125rem; color:var(--ink-soft);}
+  .hero .trust-row svg{stroke:var(--ink-soft);}
+  /* Booking section text links: full 44px tap height at every width */
+  .book-alt a.tlink{display:inline-flex !important; align-items:center; min-height:44px !important; padding:0 !important;}
 </style>
 </body>
 </html>
