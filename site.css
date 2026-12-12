@@ -37,3 +37,7 @@ a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !importa
 .cookie-btn:hover{background:#fff}
 .cookie-btn:focus-visible,.cookie-text a:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 @media (max-width:860px){.has-cookie-banner .m-cta{display:none!important}.cookie-banner{left:10px;right:10px;bottom:10px}.cookie-actions{width:100%}.cookie-btn{flex:1}}
+/* Landscape iPhones (viewport-fit=cover): backgrounds run under the notch, text and buttons stay clear of it */
+.wrap{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
+.cookie-banner{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+@media (max-width:860px){.sh-links{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}.js .m-cta{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.cookie-banner{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}}
