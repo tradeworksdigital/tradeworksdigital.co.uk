@@ -96,27 +96,17 @@
     counters.forEach(function (el) { co.observe(el); });
   }
 
-  /* ---------- Mobile header "Book a call": hidden once the page's own booking section or end-of-page
-     call to action has come on screen, and stays hidden below it, so there's never two booking buttons in view
-     and nothing flickers when the page bounces at the bottom. ---------- */
+  /* ---------- Mobile header "Book a call": hidden while a booking section or end-of-page call to action is on screen,
+     so there's never two booking buttons in view ---------- */
   var hb = document.querySelector('.sh-book-m');
   var ctas = document.querySelectorAll('#book, .cta-band');
-  if (hb && ctas.length) {
-    var off = false, hbTick = false;
-    function hbUpdate() {
-      hbTick = false;
-      var vh = window.innerHeight, reached = false;
-      for (var i = 0; i < ctas.length; i++) {
-        var r = ctas[i].getBoundingClientRect();
-        // hysteresis: hide once its top is 60px into the screen, show again only when it's 60px below
-        if (r.top < vh - (off ? -60 : 60)) { reached = true; break; }
-      }
-      if (reached !== off) { off = reached; hb.classList.toggle('is-off', off); }
-    }
-    function hbScroll() { if (!hbTick) { hbTick = true; requestAnimationFrame(hbUpdate); } }
-    window.addEventListener('scroll', hbScroll, { passive: true });
-    window.addEventListener('resize', hbScroll, { passive: true });
-    hbUpdate();
+  if (hb && ctas.length && 'IntersectionObserver' in window) {
+    var onScreen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+      hb.classList.toggle('is-off', onScreen.size > 0);
+    });
+    ctas.forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- Enquiry form -> your CRM (Twenty webhook or relay), sent as JSON ---------- */
