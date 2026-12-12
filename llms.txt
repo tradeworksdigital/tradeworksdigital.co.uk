@@ -8,7 +8,7 @@ Tradeworks Digital is Trade Works Digital Ltd, company no. 17391710, registered 
 
 - [Home](https://www.tradeworksdigital.co.uk/): the £397 website build, the optional care plan, the 4-step process and FAQs
 - [Work](https://www.tradeworksdigital.co.uk/work.html): case studies, with before-and-after numbers
-- [Granite City Cars case study](https://www.tradeworksdigital.co.uk/granite-city-cars.html): an Aberdeen car dealer moved off a rented dealer platform onto a site and stock, leads and invoicing system they own; mobile speed score 48 to 98
+- [Granite City Cars case study](https://www.tradeworksdigital.co.uk/granite-city-cars.html): an Aberdeen car dealer moved off a rented dealer platform onto a site and stock, leads and invoicing system they own; mobile speed score 48 to 100
 - [Build diary: moving a car dealer off Car Dealer 5](https://www.tradeworksdigital.co.uk/gcc-build-diary.html): what we found on the old site, before and after screens, the buyer journey and the admin
 - [Google Ads not working? Fix your website first](https://www.tradeworksdigital.co.uk/google-ads-not-working.html): what Google digital marketing is, how Google's ad business and algorithms decide who gets seen, landing page experience explained, and basic website mistakes that waste ad spend
 - [Do tradespeople need a website?](https://www.tradeworksdigital.co.uk/do-tradespeople-need-a-website.html): objections trades give for not having a website, speed and enquiry statistics, and what Google ranks local businesses on
