@@ -96,6 +96,47 @@
     counters.forEach(function (el) { co.observe(el); });
   }
 
+  /* ---------- Mobile booking bar: appears after the first screen, hides near the booking section ---------- */
+  var bar = document.querySelector('.m-cta');
+  if (bar) {
+    var book = document.getElementById('book');
+    var bookVisible = false;
+    // Shown once you're past the first screen; hidden while the booking section is on screen
+    // or while a form field has focus (on iPhone the keyboard would otherwise leave the bar floating mid-screen).
+    // A short lock stops it flickering while the iPhone toolbar grows and shrinks.
+    var shown = false, lockedUntil = 0, ticking = false, retry = 0, LOCK_MS = 200;
+    function typing() {
+      var a = document.activeElement;
+      return !!(a && a.matches && a.matches('input, textarea, select'));
+    }
+    function update() {
+      ticking = false;
+      var vh = document.documentElement.clientHeight;
+      var y = Math.max(window.scrollY, 0);
+      var want = y > vh * 0.6 && !bookVisible && !typing();
+      if (want === shown) return;
+      var now = Date.now();
+      if (now < lockedUntil) {
+        if (!retry) retry = setTimeout(function () { retry = 0; onScroll(); }, lockedUntil - now);
+        return;
+      }
+      shown = want; lockedUntil = now + LOCK_MS;
+      bar.classList.toggle('is-shown', shown);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    document.addEventListener('focusin', onScroll);
+    document.addEventListener('focusout', onScroll);
+    if (book && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        bookVisible = entries[0].isIntersecting;
+        update();
+      }, { rootMargin: '0px 0px -20% 0px' }).observe(book);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
   /* ---------- Enquiry form -> your CRM (Twenty webhook or relay), sent as JSON ---------- */
   var form = document.querySelector('form[data-enquiry]');
   var formShownAt = Date.now();
