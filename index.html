@@ -1114,6 +1114,8 @@ html{background:#1C2024;} body{background:var(--paper);}
   .hero .trust-row svg{stroke:var(--ink-soft);}
   /* Booking section text links: full 44px tap height at every width */
   .book-alt a.tlink{display:inline-flex !important; align-items:center; min-height:44px !important; padding:0 !important;}
+  /* Live monitor: room for 3 digits from the start, so the card doesn't grow when the count reaches 100 */
+  .lm-big b{min-width:3ch; flex-shrink:0;}
 </style>
 </body>
 </html>
