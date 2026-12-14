@@ -253,5 +253,10 @@
         if (n) { e.preventDefault(); select(n, true); }
       });
     });
+    // work.html#blog (footer "Blog" link) opens the Blog tab.
+    if (location.hash) {
+      var want = document.getElementById('tab-' + location.hash.slice(1));
+      if (want && list.contains(want)) select(want, false);
+    }
   });
 })();
