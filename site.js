@@ -128,7 +128,8 @@
     document.addEventListener('focusout', onScroll);
     if (book && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        bookVisible = entries[0].isIntersecting;
+        // Hidden once the booking section is reached and for the rest of the page below it (footer, bottom bounce)
+        bookVisible = entries[0].isIntersecting || entries[0].boundingClientRect.top < 0;
         update();
       }, { rootMargin: '0px 0px -20% 0px' }).observe(book);
     }

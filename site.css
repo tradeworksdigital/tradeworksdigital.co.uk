@@ -41,3 +41,4 @@ a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !importa
 .wrap{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
 .cookie-banner{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
 @media (max-width:860px){.sh-links{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}.js .m-cta{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.cookie-banner{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}}
+@media (max-width:860px){.js .m-cta{box-shadow:0 120px 0 0 var(--ink)}}
