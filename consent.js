@@ -65,15 +65,15 @@
   var banner;
   function buildBanner() {
     banner = document.createElement('div');
-    banner.className = 'cookie-banner';
+    banner.className = 'cookie-banner on-dark';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie choice');
     banner.innerHTML =
       '<p class="cookie-text">Can we use Google Analytics cookies to see how people use this site? ' +
       'They stay off unless you accept. <a href="privacy-policy.html#cookies">More about cookies</a></p>' +
       '<div class="cookie-actions">' +
-      '<button type="button" class="cookie-btn" data-choice="reject">Reject</button>' +
-      '<button type="button" class="cookie-btn" data-choice="accept">Accept</button>' +
+      '<button type="button" class="cookie-btn btn btn-ghost" data-choice="reject">Reject</button>' +
+      '<button type="button" class="cookie-btn btn btn-ghost" data-choice="accept">Accept</button>' +
       '</div>';
     banner.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-choice]');
