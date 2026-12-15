@@ -162,7 +162,7 @@
   }
   .p-step{
     display:grid;
-    grid-template-columns:90px 1fr;
+    grid-template-columns:1fr;
     gap:28px;
     padding:30px 0;
     border-top:1.5px solid var(--ink);
@@ -288,7 +288,7 @@
   .offer-grid{grid-template-columns:1fr;}
   .offer-col + .offer-col{border-left:none; border-top:1.5px solid var(--ink);}
   .book-body{grid-template-columns:1fr;}
-  .p-step{grid-template-columns:56px 1fr; gap:16px;}
+  .p-step{grid-template-columns:1fr; gap:16px;}
   .p-step .step-num .big{font-size:1.5rem;}
   .faq-item .faq-a{padding-left:2px;}
 }
@@ -465,28 +465,24 @@
 
       <div class="process-list">
         <div class="p-step">
-          <div class="step-num mono"><span class="big">01</span></div>
           <div class="p-step-body">
             <h3>HTTPS everywhere, renewed automatically</h3>
             <p>Every page is served over HTTPS. The certificate renews automatically, so it can't lapse and show visitors a security warning.</p>
           </div>
         </div>
         <div class="p-step">
-          <div class="step-num mono"><span class="big">02</span></div>
           <div class="p-step-body">
             <h3>No database, no admin login, nothing to break into</h3>
             <p>There's no login page for someone to guess their way into, and no database to leak or inject code through.</p>
           </div>
         </div>
         <div class="p-step">
-          <div class="step-num mono"><span class="big">03</span></div>
           <div class="p-step-body">
             <h3>Every change is tracked and reversible</h3>
             <p>The site is built under version control, so every edit is recorded. Undoing a change takes minutes.</p>
           </div>
         </div>
         <div class="p-step">
-          <div class="step-num mono"><span class="big">04</span></div>
           <div class="p-step-body">
             <h3>Only the outside code you ask for</h3>
             <p>Outside code is kept to what you ask for, like a booking calendar, or Google Analytics after visitors accept cookies. We don't add widgets you didn't ask for. Fewer scripts means less to attack and a faster page.</p>
@@ -594,19 +590,19 @@
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum mono">Q1</span><span class="qtext">What if I want a blog or extra pages later?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">What if I want a blog or extra pages later?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">We add pages the same way the rest of the site is built: static, with no plugins. If you eventually need something that has to run on a server, like a members' area or a custom checkout, we tell you before starting and price it as a separate job.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum mono">Q2</span><span class="qtext">Do you handle cookie and GDPR compliance?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">Do you handle cookie and GDPR compliance?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">Every site ships with a privacy policy. We keep third parties to a minimum, usually a booking calendar and Google Analytics, which means less to disclose in the policy and fewer companies handling your visitors' data.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum mono">Q3</span><span class="qtext">What if I need a contact form that emails me, or payment processing?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">What if I need a contact form that emails me, or payment processing?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">Both work without a server or database: a form service or a hosted checkout page handles them. If what you need does require code on a server, we'll tell you and price it separately.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum mono">Q4</span><span class="qtext">How do you check a site before it goes live?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">How do you check a site before it goes live?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">We run every page through the same tools Google uses to score sites, before launch and again after any change. The list is in <a href="#checks" class="tlink">How we check</a> above. This site is held to the same standard we build for you.</p>
         </details>
       </div>

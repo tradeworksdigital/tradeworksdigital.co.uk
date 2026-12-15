@@ -121,7 +121,7 @@
 
   /* ---------- PROCESS ---------- */
   .process-list{display:flex; flex-direction:column;}
-  .p-step{display:grid; grid-template-columns:90px 1fr; gap:28px; padding:30px 0; border-top:1.5px solid var(--ink);}
+  .p-step{display:grid; grid-template-columns:1fr; gap:28px; padding:30px 0; border-top:1.5px solid var(--ink);}
   .process-list .p-step:last-child{border-bottom:1.5px solid var(--ink);}
   .p-step .step-num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.875rem; font-weight:600; color:var(--orange-dark); align-self:start;}
   .p-step .step-num .big{display:block; font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-size:2.125rem; color:var(--ink); margin-top:2px;}
@@ -201,7 +201,7 @@
   .book-side h2{font-size:clamp(1.75rem,3.4vw,2.5rem); margin:14px 0 16px;}
   .book-side > p{color:var(--ink-muted); font-size:1rem; margin-bottom:26px;}
   .call-list{list-style:none; display:flex; flex-direction:column; gap:0; border-top:1.5px solid var(--ink); margin-bottom:28px;}
-  .call-list li{display:grid; grid-template-columns:34px 1fr; gap:12px; padding:16px 0; border-bottom:1px dashed var(--line); font-size:1rem;}
+  .call-list li{display:grid; grid-template-columns:1fr; gap:12px; padding:16px 0; border-bottom:1px dashed var(--line); font-size:1rem;}
   .call-list .n{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; color:var(--orange-dark); padding-top:2px;}
   .call-list b{display:block;}
   .call-list span{color:var(--ink-muted);}
@@ -225,7 +225,7 @@
     .case-body{padding:24px 22px;}
     .case-stats b{font-size:1.125rem;}
     .review-grid{grid-template-columns:1fr;}
-    .p-step{grid-template-columns:56px 1fr; gap:16px; padding:24px 0;}
+    .p-step{grid-template-columns:1fr; gap:16px; padding:24px 0;}
     .p-step::before{left:-12px;}
     .p-step .step-num .big{font-size:1.5rem;}
     .faq-item .faq-a{padding-left:12px;}
@@ -777,11 +777,11 @@
         </div>
         <div class="o-card cancel" id="own">
           <h3>If you leave, you keep everything.</h3>
-          <ol>
+          <ul>
             <li>Cancel any month.</li>
             <li>Within 5 working days you get your site files, every login and a short guide.</li>
             <li>Your domain and Google profile are already yours.</li>
-          </ol>
+          </ul>
         </div>
       </div>
       <div class="brand-strip reveal" id="brand">
@@ -799,7 +799,6 @@
 
       <div class="process-list reveal-stagger">
         <div class="p-step">
-          <div class="step-num">STEP<span class="big">01</span></div>
           <div class="p-step-body">
             <h3>Free 15-minute call</h3>
             <p>We talk about your trade and your area. No pressure. If we're not a fit, we say so.</p>
@@ -811,7 +810,6 @@
         </div>
 
         <div class="p-step">
-          <div class="step-num">STEP<span class="big">02</span></div>
           <div class="p-step-body">
             <h3>Pay half, then a 30-minute chat</h3>
             <p>Half up front holds your slot. Then we get your services, photos and reviews. Email works too.</p>
@@ -823,7 +821,6 @@
         </div>
 
         <div class="p-step">
-          <div class="step-num">STEP<span class="big">03</span></div>
           <div class="p-step-body">
             <h3>We build, you check it</h3>
             <p>You see the site and ask for changes once.</p>
@@ -835,7 +832,6 @@
         </div>
 
         <div class="p-step">
-          <div class="step-num">STEP<span class="big">04</span></div>
           <div class="p-step-body">
             <h3>Live, then 30 days of fixes</h3>
             <p>Your site goes live and we link your Google profile. We fix anything for 30 days.</p>
@@ -874,23 +870,23 @@
       </div>
       <div class="faq-list reveal">
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum">Q1</span><span class="qtext">Do I own my website?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">Do I own my website?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">Yes, from day one. The £29 plan pays for us to look after it. Cancel it and your site keeps running.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum">Q2</span><span class="qtext">Is there a contract?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">Is there a contract?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">No. The £397 is paid once. The £29 plan has no contract. Cancel any month and you get your files and logins within 5 working days.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum">Q3</span><span class="qtext">I already have a website. Does a redesign cost more?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">I already have a website. Does a redesign cost more?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">No. It's the same £397 and the same 5–7 days. You keep your domain and your Google reviews.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum">Q4</span><span class="qtext">I don't have good photos or reviews yet. Is that OK?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">I don't have good photos or reviews yet. Is that OK?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">Yes. Most trades start that way. Phone photos are fine. Your reviews section fills up as reviews come in.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="qhead"><span class="qnum">Q5</span><span class="qtext">What do I need to give you?</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <summary><span class="qhead"><span class="qtext">What do I need to give you?</span></span><span class="plus" aria-hidden="true">+</span></summary>
           <p class="faq-a">Your services, your area and some job photos. We do the rest, from a 30-minute call or by email. The 5–7 days start when we have them.</p>
         </details>
       </div>
@@ -904,9 +900,9 @@
 <h2>If your site brought in two jobs a month from people who'd already picked you, <em>would that be worth 15 minutes?</em></h2>
         <p>Pick a time. You get a confirmation straight away.</p>
         <ol class="call-list">
-          <li><span class="n">01</span><div><b>Your trade and area</b><span>Where your work comes from now.</span></div></li>
-          <li><span class="n">02</span><div><b>Your current site</b><span>A look at what's costing you calls.</span></div></li>
-          <li><span class="n">03</span><div><b>A straight answer</b><span>If we're a good fit, and the price.</span></div></li>
+          <li><div><b>Your trade and area</b><span>Where your work comes from now.</span></div></li>
+          <li><div><b>Your current site</b><span>A look at what's costing you calls.</span></div></li>
+          <li><div><b>A straight answer</b><span>If we're a good fit, and the price.</span></div></li>
         </ol>
         <div class="book-alt">
           <span class="tel-slot" data-slot="Phone number"><b>Rather call?</b> <a href="tel:+441224XXXXXX" class="tlink">01224 XXX XXX</a></span>
