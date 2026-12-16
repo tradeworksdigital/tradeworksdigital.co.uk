@@ -42,3 +42,20 @@ a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !importa
 .cookie-banner{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
 @media (max-width:860px){.sh-links{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}.js .m-cta{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.cookie-banner{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}}
 .sh-book-m{display:none}@media (max-width:860px){.sh-book-m{display:inline-flex;margin-left:auto;margin-right:10px;padding:0 14px;min-height:44px;align-items:center;font-size:0.875rem;white-space:nowrap}}
+/* Metric card: label, value (old → new), change badge, source. Used on the homepage GCC box and the GCC case study. */
+.mc-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mc-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mc-grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.mc-grid.three,.mc-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.mc-grid.three,.mc-grid.four{grid-template-columns:1fr}}
+.mc{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:16px 16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.mc-l{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.mc-v{font-family:'Archivo Black','Archivo Black Fallback',sans-serif;font-weight:400;font-size:1.625rem;line-height:1.05;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mc-v s{text-decoration:none;color:var(--grey);font-size:1rem}
+.mc-v s::after{content:" \2192"}
+.mc-b{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.75rem;font-weight:600;padding:2px 7px;border-radius:3px;background:rgba(232,93,44,.14);color:var(--orange-dark)}
+.mc-n{font-size:.8125rem;color:var(--ink-muted);line-height:1.35}
+.mc.hl{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mc.hl .mc-l,.mc.hl .mc-n{color:rgba(243,244,242,.78)}
+.mc.hl .mc-v{color:var(--yellow)}
+.mc.hl .mc-b{background:rgba(240,180,41,.18);color:var(--yellow)}

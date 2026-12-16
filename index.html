@@ -33,7 +33,7 @@
 <link rel="preload" href="/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261222">
+<link rel="stylesheet" href="site.css?v=20261223">
 <style>
   /* ---------- HERO ---------- */
   .hero{padding:72px 0 76px; position:relative; overflow:hidden;}
@@ -552,25 +552,18 @@
   .hero-visual{display:flex; flex-direction:column; align-items:center; padding:0;}
   .hero-visual .phone-link{width:260px; margin:40px auto 0;}
   .hero-visual .phone-cap{position:static; margin:18px 0 0; text-align:center;}
-  .mini-ticket.lm{position:absolute; left:0; right:auto; bottom:84px; width:236px; margin:0; z-index:3; padding:14px 16px 13px; border-radius:8px;
+  .mini-ticket.lm{position:absolute; left:0; right:auto; bottom:84px; width:300px; margin:0; z-index:3; padding:14px 16px 13px; border-radius:8px;
     font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; background:var(--ink); color:var(--paper); box-shadow:8px 8px 0 rgba(232,93,44,.30);}
   .mini-ticket.lm::before{display:none;}
-  .lm-top{display:flex; align-items:center; font-size:0.6875rem; font-weight:600; letter-spacing:.1em; color:var(--yellow);}
-  .lm-top .pulse-dot{width:7px; height:7px; margin-right:8px;}
-  .lm-name{margin-left:auto; color:rgba(243,244,242,.6);}
-  .lm-big{display:flex; align-items:flex-end; gap:10px; margin:10px 0 9px;}
-  .lm-big b{font-family:'Archivo Black','Archivo Black Fallback',sans-serif; font-weight:400; font-size:2.875rem; line-height:.9; color:var(--orange);}
-  .lm-big > span{font-size:0.6875rem; line-height:1.3; color:rgba(243,244,242,.72);}
-  .lm-bar{position:relative; height:6px; border-radius:3px; background:rgba(243,244,242,.12);}
-  .lm-bar i, .lm-bar u{position:absolute; left:0; top:0; bottom:0; border-radius:3px;}
-  .lm-bar u{width:100%; background:var(--orange);}
-  .lm-bar i{width:48%; background:rgba(243,244,242,.45); z-index:1;}
-  .lm-bl{display:flex; justify-content:space-between; font-size:0.6875rem; color:rgba(243,244,242,.6); margin:5px 0 10px;}
-  .lm-foot{display:flex; justify-content:space-between; gap:8px; border-top:1px dashed rgba(243,244,242,.22); padding-top:9px; font-size:0.6875rem; color:rgba(243,244,242,.72);}
-  .lm-foot b{color:var(--yellow); font-weight:600;}
+  .lm-top{display:flex; align-items:center; justify-content:space-between; gap:8px; white-space:nowrap; font-size:0.6875rem; font-weight:600; letter-spacing:.08em; color:var(--paper); padding-bottom:9px;}
+  .lm-upd{display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border:1px solid rgba(240,180,41,.55); border-radius:3px; color:var(--yellow); white-space:nowrap;}
+  .lm-upd svg{width:11px; height:11px; stroke:currentColor;}
+  .lm-row{display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:baseline; padding:7px 0; border-top:1px dashed rgba(243,244,242,.2); font-size:0.75rem;}
+  .lm-row span{color:rgba(243,244,242,.78);} .lm-row b{font-weight:600; white-space:nowrap;} .lm-row em{font-style:normal; color:var(--orange); white-space:nowrap; text-align:right; min-width:3.6em;}
+  .lm-foot{border-top:1px dashed rgba(243,244,242,.2); padding-top:8px; font-size:0.6875rem; line-height:1.4; color:rgba(243,244,242,.6);}
   @media (max-width:860px){
     .hero-visual .phone-link{width:230px; margin:0 auto;}
-    .mini-ticket.lm{left:0; bottom:60px; width:224px;}
+    .mini-ticket.lm{left:0; bottom:60px; width:min(300px, 100%);}
   }
 </style>
 <style id="design-v2">
@@ -649,12 +642,13 @@
           </div>
         </figure></a>
         
-        <div class="mini-ticket results-card lm enter-2" role="img" aria-label="Granite City Cars, last build: mobile speed score 100 out of 100, up from 48. Enquiries are tracked every month.">
-          <div class="lm-top"><span class="pulse-dot"></span>LAST BUILD<span class="lm-name">GCC</span></div>
-          <div class="lm-big"><b><span data-count="100" data-from="48">100</span></b><span>/100<br>mobile speed</span></div>
-          <div class="lm-bar" aria-hidden="true"><i></i><u></u></div>
-          <div class="lm-bl" aria-hidden="true"><span>was 48</span><span>now 100</span></div>
-          <div class="lm-foot" data-slot="Enquiries"><span>Enquiries</span><b>tracked monthly</b></div>
+        <div class="mini-ticket results-card lm enter-2" role="img" aria-label="Granite City Cars, updated 14 December 2026. 28 days before and after launch: Google clicks up 48 percent, from 71 to 105. Impressions about three times higher, from 602 to about 1,900. Mobile speed score up from 48 to 100. The page now loads in 1.3 seconds instead of 9.9.">
+          <div class="lm-top"><span>LAST BUILD</span><span class="lm-upd"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>UPDATED 14 DEC</span></div>
+          <div class="lm-row"><span>Google clicks</span><b>71 → 105</b><em>+48%</em></div>
+          <div class="lm-row"><span>Impressions</span><b>602 → 1.9K</b><em>3×</em></div>
+          <div class="lm-row"><span>Speed score</span><b>48 → 100</b><em>+52</em></div>
+          <div class="lm-row"><span>Loads in</span><b>9.9s → 1.3s</b><em>7× faster</em></div>
+          <div class="lm-foot">28 days before vs after launch. Google Search Console and PageSpeed, mobile.</div>
         </div>
         <p class="phone-cap"><a href="granite-city-cars.html">LAST BUILD · GRANITE CITY CARS · READ THE CASE STUDY →</a></p>
       </div>
@@ -689,12 +683,12 @@
             <span class="case-tag">CAR DEALER · ABERDEEN · 3 MIN READ</span>
             <h3>Granite City Cars</h3>
             <p>Moved off a slow dealer platform to a fast site they own. Plus a system to run stock, leads and invoices from a phone.</p>
-            <ul class="case-stats four reveal-stagger" data-slot="Confirm live PageSpeed score">
-              <li><b>48 → 100</b><span>Mobile speed score</span></li>
-              <li><b>87 / 87</b><span>Old links redirected</span></li>
-              <li><b>−50%</b><span>Photo weight per car</span></li>
-              <li class="own-tile"><b>£0</b><span>To get their own data back</span></li>
-            </ul>
+            <div class="mc-grid reveal-stagger">
+              <div class="mc"><span class="mc-l">Google clicks</span><span class="mc-v">+48%</span><span class="mc-b">71 → 105 in 28 days</span></div>
+              <div class="mc"><span class="mc-l">Impressions</span><span class="mc-v">3×</span><span class="mc-b">602 → 1.9K in 28 days</span></div>
+              <div class="mc"><span class="mc-l">Speed score</span><span class="mc-v"><s>48</s>100</span><span class="mc-b">+52 points</span></div>
+              <div class="mc hl"><span class="mc-l">Their data back</span><span class="mc-v">£0</span><span class="mc-b">they own it</span></div>
+            </div>
           <span class="case-go">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
           </div>
         </a>
@@ -1091,7 +1085,7 @@ html{background:#1C2024;} body{background:var(--paper);}
   /* Smallest labels at least 12px (hero results card) */
   .proof-strip .wrap, .proof-strip .wrap *{font-size:0.75rem !important;}
   .p-step .p-step-body > p{font-size:0.9375rem !important; line-height:1.55 !important;}
-  .hero [class*=lm-] span, .hero [class*=lm-], .lm-name{font-size:max(0.75rem, 1em) !important;}
+  .hero .lm-top, .hero .lm-row, .hero .lm-foot{font-size:0.75rem !important;}
   /* Body copy in cards: 15px minimum on phones */
   .why-card p, .text-bubble, .text-bubble p, .sum-grid p.sum-copy, p.sum-copy.sum-copy, .why-card{font-size:0.9375rem !important; line-height:1.55 !important;}
   /* Case-study stat boxes (home + work): one per row, number and label on the same line, no wrapped numbers */
@@ -1108,7 +1102,6 @@ html{background:#1C2024;} body{background:var(--paper);}
   /* Booking section text links: full 44px tap height at every width */
   .book-alt a.tlink{display:inline-flex !important; align-items:center; min-height:44px !important; padding:0 !important;}
   /* Live monitor: room for 3 digits from the start, so the card doesn't grow when the count reaches 100 */
-  .lm-big b{min-width:3ch; flex-shrink:0;}
 </style>
 </body>
 </html>
