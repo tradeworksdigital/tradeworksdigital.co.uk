@@ -43,7 +43,7 @@
     display:grid;
     grid-template-columns:1.15fr 0.85fr;
     gap:56px;
-    align-items:center;
+    align-items:start;
   }
   .ticket-stamp{
     font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
@@ -85,47 +85,16 @@
   }
   .trust-row span{display:flex; align-items:center; gap:7px;}
   .trust-row svg{width:15px; height:15px; stroke:var(--grey); flex-shrink:0;}
-  .job-card{
-    background:var(--ink);
-    color:var(--paper);
-    border-radius:6px;
-    padding:28px 26px 24px;
-    position:relative;
-    box-shadow:10px 10px 0 rgba(232,93,44,0.25);
-  }
-  .job-card::before{
-    content:"";
-    position:absolute; top:0; left:0; right:0; height:6px;
-    background:repeating-linear-gradient(135deg, var(--yellow) 0 12px, var(--ink) 12px 24px);
-    border-radius:6px 6px 0 0;
-  }
-  .job-card-head{
-    display:flex; justify-content:space-between; align-items:flex-start;
-    padding-top:14px;
-    border-bottom:1px dashed rgba(243,244,242,0.25);
-    padding-bottom:14px;
-    margin-bottom:16px;
-  }
-  .job-card-head .num{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; opacity:0.6;}
-  .job-card-head .status{
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; font-weight:600;
-    color:var(--yellow); border:1px solid var(--yellow); border-radius:2px; padding:3px 8px;
-  }
-  .job-line{
-    display:flex; justify-content:space-between; gap:12px;
-    padding:9px 0;
-    border-bottom:1px solid rgba(243,244,242,0.1);
-    font-size:0.875rem;
-  }
-  .job-line .label{color:rgba(243,244,242,0.55); font-size:0.75rem; font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;}
-  .job-line .val{font-weight:600; text-align:right;}
-  .job-total{
-    display:flex; justify-content:space-between; align-items:baseline;
-    margin-top:16px; padding-top:14px;
-    border-top:1.5px solid rgba(243,244,242,0.25);
-  }
-  .job-total .label{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; color:rgba(243,244,242,0.6);}
-  .job-total .val{font-family:'Archivo Black', 'Archivo Black Fallback', sans-serif; font-size:1.625rem; color:var(--orange);}
+  /* Spec card: light spec sheet, thin ink border, label left and value right */
+  .job-card{background:var(--paper); color:var(--ink); border:1.5px solid var(--ink); border-radius:6px; padding:20px 22px 18px;}
+  .job-card-head{display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:6px; border-bottom:1.5px solid var(--ink);}
+  .job-card-head .num{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; color:var(--ink);}
+  .job-card-head .status{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; font-weight:600; letter-spacing:.06em; color:var(--orange-dark);}
+  .job-line, .job-total{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:0.9375rem;}
+  .job-total{border-bottom:0; padding-bottom:2px;}
+  .job-line .label, .job-total .label{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; letter-spacing:.06em; color:var(--grey);}
+  .job-line .val, .job-total .val{font-weight:700; text-align:right;}
+  .job-total .val{font-size:0.9375rem !important; color:var(--orange-dark);}
   section{padding:88px 0;}
   .section-head{max-width:640px; margin-bottom:52px;}
   .section-head h2{font-size:clamp(1.75rem,3.4vw,2.5rem); margin:14px 0 16px;}
@@ -288,7 +257,12 @@
   .faq-item .faq-a{padding:0 2px 24px; color:var(--ink-muted); font-size:1rem; max-width:680px; padding-left:40px;}
   @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;}
-  .spec-chips{margin-top:8px;}
+  /* Phones: the spec card sits straight under the title */
+  section.hero .hero-grid{gap:0;}
+  section.hero .hero-grid > div:first-child{display:contents;}
+  section.hero .hero-grid > div:first-child > *{order:3;}
+  section.hero .hero-grid > div:first-child > h1{order:1;}
+  section.hero .job-card{order:2; margin:24px 10px 30px 0;}
   .offer-grid{grid-template-columns:1fr;}
   .offer-col + .offer-col{border-left:none; border-top:1.5px solid var(--ink);}
   .book-body{grid-template-columns:1fr;}
@@ -301,7 +275,6 @@
   section{padding:72px 0;}
   .hero{padding-bottom:56px;}
   .hero .eyebrow{margin-bottom:22px;}
-  .job-card::before{background:var(--yellow);}
   .offer-list li > span{display:block;}
   #security .p-step .step-num .big{margin-top:0;}
   .cta-band{background:var(--ink); color:var(--paper);}
@@ -309,8 +282,6 @@
   .cta-band h2{font-size:clamp(1.625rem,3vw,2.25rem); max-width:620px; margin-top:14px;}
   .cta-band p{color:rgba(243,244,242,.78); margin-top:10px; max-width:560px;}
   .sf-legal{display:inline-flex; gap:20px; flex-wrap:wrap;}
-  .spec-chips{justify-self:center;}
-  .spec-chips .chip b{font-size:1.75rem;}
 </style>
 <script type="application/ld+json">
 {
@@ -414,12 +385,18 @@
         </div>
       </div>
 
-      <div class="chip-stack spec-chips" role="list" aria-label="Build spec, every build">
-        <span class="chip-tag">BUILD SPEC · EVERY BUILD</span>
-        <div class="chip" role="listitem"><b>&lt; 2.5s</b><span>LCP target</span></div>
-        <div class="chip" role="listitem"><b>&lt; 0.1</b><span>layout shift</span></div>
-        <div class="chip" role="listitem"><b>Static</b><span>no database</span></div>
-        <div class="chip" role="listitem"><b>HTTPS</b><span>enforced</span></div>
+      <div class="job-card">
+        <div class="job-card-head">
+          <span class="num mono">BUILD SPEC · TECH-01</span>
+          <span class="status">EVERY BUILD</span>
+        </div>
+        <div class="job-line"><span class="label mono">LCP TARGET</span><span class="val">Under 2.5s</span></div>
+        <div class="job-line"><span class="label mono">LAYOUT SHIFT</span><span class="val">Under 0.1</span></div>
+        <div class="job-line"><span class="label mono">ARCHITECTURE</span><span class="val">Static, no database</span></div>
+        <div class="job-total">
+          <span class="label mono">HTTPS</span>
+          <span class="val" style="font-size:1.25rem;">Enforced</span>
+        </div>
       </div>
     </div>
   </section>
