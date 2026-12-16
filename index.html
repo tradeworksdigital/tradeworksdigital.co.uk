@@ -555,7 +555,14 @@
   .mini-ticket.lm{position:absolute; left:0; right:auto; bottom:84px; width:236px; margin:0; z-index:3; padding:14px 16px 13px; border-radius:8px;
     font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; background:var(--ink); color:var(--paper); box-shadow:8px 8px 0 rgba(232,93,44,.30);}
   .mini-ticket.lm::before{display:none;}
-  .mini-ticket.lm.chip-stack{width:auto; padding:0; background:none; box-shadow:none; border-radius:0; overflow:visible;}
+  /* Light spec sheet, same as the Build Spec page card */
+  .mini-ticket.lm.sheet{background:var(--paper); color:var(--ink); border:1.5px solid var(--ink); border-radius:6px; box-shadow:none; padding:14px 16px 10px;}
+  .sheet .sh-head{display:flex; justify-content:space-between; gap:10px; padding-bottom:9px; margin-bottom:2px; border-bottom:1.5px solid var(--ink); font-size:0.75rem; font-weight:600; letter-spacing:.08em; white-space:nowrap;}
+  .sheet .sh-date{color:var(--orange-dark);}
+  .sheet .sh-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:0.75rem; letter-spacing:.06em; color:var(--grey);}
+  .sheet .sh-row:last-child{border-bottom:0;}
+  .sheet .sh-row b{font-family:'Instrument Sans','Instrument Sans Fallback',sans-serif; font-size:0.9375rem; letter-spacing:0; font-weight:700; color:var(--ink); white-space:nowrap;}
+  .sheet .sh-row:first-of-type b{color:var(--orange-dark);}
   .lm-top{display:flex; align-items:center; justify-content:space-between; gap:8px; white-space:nowrap; font-size:0.6875rem; font-weight:600; letter-spacing:.08em; color:var(--paper); padding-bottom:9px;}
   .lm-upd{display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border:1px solid rgba(240,180,41,.55); border-radius:3px; color:var(--yellow); white-space:nowrap;}
   .lm-upd svg{width:11px; height:11px; stroke:currentColor;}
@@ -643,11 +650,11 @@
           </div>
         </figure></a>
         
-        <div class="mini-ticket results-card lm chip-stack enter-2" role="img" aria-label="Granite City Cars, updated 14 December 2026. 28 days before and after launch, from Google Search Console and PageSpeed: Google clicks up 48 percent, from 71 to 105. Mobile speed score up from 48 to 100. The page now loads in 1.3 seconds instead of 9.9.">
-          <span class="chip-tag">LAST BUILD · 14 DEC</span>
-          <div class="chip"><b>+48%</b><span>Google clicks</span></div>
-          <div class="chip"><b>100</b><span>speed, was 48</span></div>
-          <div class="chip"><b>1.3s</b><span>load, was 9.9s</span></div>
+        <div class="mini-ticket results-card lm sheet enter-2" role="img" aria-label="Granite City Cars, updated 14 December 2026. 28 days before and after launch, from Google Search Console and PageSpeed: Google clicks up 48 percent, from 71 to 105. Mobile speed score up from 48 to 100. The page now loads in 1.3 seconds instead of 9.9.">
+          <div class="sh-head"><span>LAST BUILD · GCC</span><span class="sh-date">14 DEC</span></div>
+          <div class="sh-row"><span>GOOGLE CLICKS</span><b>+48%</b></div>
+          <div class="sh-row"><span>SPEED</span><b>48 → 100</b></div>
+          <div class="sh-row"><span>LOAD</span><b>9.9s → 1.3s</b></div>
         </div>
         <p class="phone-cap"><a href="granite-city-cars.html">LAST BUILD · GRANITE CITY CARS · READ THE CASE STUDY →</a></p>
       </div>
