@@ -33,7 +33,7 @@
 <link rel="preload" href="/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261223">
+<link rel="stylesheet" href="site.css?v=20261224">
 <style>
   .hero{
     padding:76px 0 64px;
@@ -288,6 +288,7 @@
   .faq-item .faq-a{padding:0 2px 24px; color:var(--ink-muted); font-size:1rem; max-width:680px; padding-left:40px;}
   @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;}
+  .spec-chips{margin-top:8px;}
   .offer-grid{grid-template-columns:1fr;}
   .offer-col + .offer-col{border-left:none; border-top:1.5px solid var(--ink);}
   .book-body{grid-template-columns:1fr;}
@@ -308,6 +309,8 @@
   .cta-band h2{font-size:clamp(1.625rem,3vw,2.25rem); max-width:620px; margin-top:14px;}
   .cta-band p{color:rgba(243,244,242,.78); margin-top:10px; max-width:560px;}
   .sf-legal{display:inline-flex; gap:20px; flex-wrap:wrap;}
+  .spec-chips{justify-self:center;}
+  .spec-chips .chip b{font-size:1.75rem;}
 </style>
 <script type="application/ld+json">
 {
@@ -411,18 +414,12 @@
         </div>
       </div>
 
-      <div class="job-card">
-        <div class="job-card-head">
-          <span class="num mono">BUILD SPEC · TECH-01</span>
-          <span class="status">EVERY BUILD</span>
-        </div>
-        <div class="job-line"><span class="label mono">LCP TARGET</span><span class="val">Under 2.5s</span></div>
-        <div class="job-line"><span class="label mono">LAYOUT SHIFT</span><span class="val">Under 0.1</span></div>
-        <div class="job-line"><span class="label mono">ARCHITECTURE</span><span class="val">Static, no database</span></div>
-        <div class="job-total">
-          <span class="label mono">HTTPS</span>
-          <span class="val" style="font-size:1.25rem;">Enforced</span>
-        </div>
+      <div class="chip-stack spec-chips" role="list" aria-label="Build spec, every build">
+        <span class="chip-tag">BUILD SPEC · EVERY BUILD</span>
+        <div class="chip" role="listitem"><b>&lt; 2.5s</b><span>LCP target</span></div>
+        <div class="chip" role="listitem"><b>&lt; 0.1</b><span>layout shift</span></div>
+        <div class="chip" role="listitem"><b>Static</b><span>no database</span></div>
+        <div class="chip" role="listitem"><b>HTTPS</b><span>enforced</span></div>
       </div>
     </div>
   </section>
