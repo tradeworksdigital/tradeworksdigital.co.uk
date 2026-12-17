@@ -33,15 +33,13 @@
 <link rel="preload" href="/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261224">
+<link rel="stylesheet" href="site.css?v=560467e9">
 <style>
-
   .page-hero{padding:72px 0 48px;}
   .page-hero h1{font-size:clamp(2.125rem,4.6vw,3.375rem); margin:16px 0 18px; max-width:820px;}
   .page-hero h1 em{font-style:normal; color:var(--orange);}
   .page-hero p.lede{font-size:1.125rem; color:var(--ink-soft); max-width:640px;}
   @media (max-width:860px){ .page-hero{padding:44px 0 32px;} }
-
   .contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:28px; align-items:start; padding-bottom:88px;}
   .c-card{background:var(--paper); border:1.5px solid var(--ink); border-radius:6px; padding:30px;}
   .c-card .tag{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.08em; color:var(--orange-dark);}
@@ -76,8 +74,6 @@
     .contact-grid, .form-grid{grid-template-columns:1fr;}
     .c-recommend{box-shadow:5px 5px 0 var(--orange);}
   }
-
-
   .rate{border:0; margin:0 0 18px; padding:0; min-width:0;}
   .rate legend{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.75rem; font-weight:600; letter-spacing:.06em; color:var(--ink-muted); margin-bottom:8px; padding:0;}
   .rate-row{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:292px;}
@@ -90,12 +86,11 @@
   .rate-ends{display:flex; justify-content:space-between; max-width:292px; font-size:0.8125rem; color:var(--grey); margin-top:6px;}
   .call-about{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace; font-size:0.8125rem; color:var(--ink); background:var(--paper-dim); border:1.5px dashed rgba(28,32,36,.35); border-radius:3px; padding:8px 12px; display:inline-block; margin-top:4px;}
   .fb-wrap{max-width:760px; padding-bottom:88px;}
-
   .sf-legal{display:inline-flex; gap:20px; flex-wrap:wrap;}
 </style>
-<script src="site.js?v=20261221" defer></script>
-<script src="feedback.js?v=20261206" defer></script>
-<script src="consent.js?v=20261216" defer></script>
+<script src="site.js?v=b9740dcf" defer></script>
+<script src="feedback.js?v=688f7dad" defer></script>
+<script src="consent.js?v=e38ac9f3" defer></script>
 <style id="ux">
   .btn{font-size:1rem;}
   .btn-sm{min-height:44px; font-size:0.875rem;}
@@ -255,7 +250,6 @@ html{background:#1C2024;} body{background:var(--paper);}
   :where(.case-body,.o-card,.text-bubble,.brand-strip,.p-step-body,.service,.founder-copy,.mission,.c-card,.stat-card,.found-card,.j-col,.j-bars,.review-card,.rev-card,.r-card,.faq-a,.book-side,.call-list,.meta) p,
   :where(.case-body,.o-card,.service,.c-card,.stat-card,.found-card,.j-col) li,
   .faq-a{text-align:left !important; -webkit-hyphens:manual !important; hyphens:manual !important;}
-
   /* About: badge beside name and role, the story full width underneath */
   .founder-row{grid-template-columns:56px 1fr !important; column-gap:14px !important; row-gap:0 !important; align-items:center !important;}
   .founder-badge{width:56px !important; height:56px !important; grid-row:1 / span 2;}
@@ -265,13 +259,10 @@ html{background:#1C2024;} body{background:var(--paper);}
   .founder-copy .role{grid-column:2; align-self:start; margin-bottom:0 !important;}
   .founder-copy > :not(.name):not(.role){grid-column:1 / -1;}
   .founder-copy > .name + .role + *{margin-top:16px !important;}
-
   /* Numbered steps: the number is its own small label above the title (clear space, nothing crowding it),
      then the title, then the text, all on one left edge */
   .p-step{display:grid !important; grid-template-columns:1fr !important; row-gap:0 !important;}
   .p-step .p-step-body{display:block !important;}
-  .p-step .step-num{display:flex !important; align-items:baseline; gap:6px; margin:0 0 8px !important;}
-  .p-step .step-num .big{display:inline !important; margin:0 !important; font-size:1.125rem !important; line-height:1 !important; color:var(--orange-dark);}
   .p-step .p-step-body > h3{margin:0 0 8px !important; min-height:0 !important; height:auto !important;}
   .p-step .p-step-body > p{margin:0 !important;}
   /* Hero buttons: too wide to sit side by side on a phone, so both full width, same size, stacked (main one first) */

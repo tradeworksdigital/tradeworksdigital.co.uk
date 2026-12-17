@@ -33,7 +33,7 @@
 <link rel="preload" href="/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261224">
+<link rel="stylesheet" href="site.css?v=560467e9">
 <style>
   .hero{
     padding:76px 0 64px;
@@ -44,23 +44,6 @@
     grid-template-columns:1.15fr 0.85fr;
     gap:56px;
     align-items:start;
-  }
-  .ticket-stamp{
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
-    font-size:0.75rem; font-weight:600;
-    color:var(--steel);
-    padding:5px 10px;
-    display:inline-block;
-    letter-spacing:0.06em;
-    margin-bottom:18px;
-  }
-  .ticket-stamp .stamp-dot{
-    display:inline-block;
-    width:6px; height:6px;
-    border-radius:50%;
-    background:var(--orange);
-    margin-right:7px;
-    vertical-align:middle;
   }
   .hero h1{
     font-size:clamp(2.375rem, 5vw, 3.75rem);
@@ -124,11 +107,6 @@
   .offer-list li:last-child{border-bottom:none;}
   .offer-list svg{width:16px; height:16px; flex-shrink:0; margin-top:3px; stroke:var(--orange);}
   .offer-col.dark .offer-list svg{stroke:var(--yellow);}
-  .price-tag{
-    margin-top:26px; padding-top:22px; border-top:1.5px solid rgba(243,244,242,0.2);
-  }
-  .price-tag .amt{font-family:'Archivo Black', 'Archivo Black Fallback', sans-serif; font-size:2.125rem; color:var(--paper);}
-  .price-tag .sub{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; color:rgba(243,244,242,0.55); margin-top:4px;}
   .process-list{
     display:flex; flex-direction:column;
   }
@@ -140,14 +118,6 @@
     border-top:1.5px solid var(--ink);
   }
   .process-list .p-step:last-child{border-bottom:1.5px solid var(--ink);}
-  .p-step .step-num{
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
-    font-size:0.875rem; font-weight:600; color:var(--orange-dark);
-    align-self:start;
-  }
-  .p-step .step-num .big{
-    display:block; font-family:'Archivo Black', 'Archivo Black Fallback', sans-serif; font-size:2.125rem; color:var(--ink); margin-top:2px;
-  }
   .p-step-body h3{font-size:1.25rem; margin-bottom:8px; font-family:'Instrument Sans', 'Instrument Sans Fallback', sans-serif; font-weight:700;}
   .p-step-body p{color:var(--ink-muted); font-size:1rem; max-width:560px; margin-bottom:10px;}
   .p-step-body .meta{
@@ -183,34 +153,9 @@
   }
   .book-panel-head .t{font-family:'Archivo Black', 'Archivo Black Fallback', sans-serif; font-size:1.125rem;}
   .book-panel-head .d{font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; color:rgba(243,244,242,0.6);}
-  .book-body{padding:32px 30px 34px; display:grid; grid-template-columns:1.1fr 1fr; gap:38px;}
   .book-body-single{padding:24px 24px 30px;}
   .book-body-single #cal-inline{width:100%; height:650px; overflow-y:auto;}
   .book-body-single .book-note{margin-top:18px; text-align:center;}
-  .field-block .flabel{
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--grey); margin-bottom:12px; display:block;
-  }
-  .day-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
-  .day-pill{
-    border:1.5px solid var(--ink); border-radius:2px;
-    padding:9px 4px; text-align:center; width:58px;
-    cursor:pointer; background:var(--paper);
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
-  }
-  .day-pill .dow{font-size:0.75rem; color:var(--grey); display:block;}
-  .day-pill .dnum{font-size:1rem; font-weight:600; display:block; margin-top:2px;}
-  .day-pill.active{background:var(--orange); border-color:var(--orange); color:var(--ink);}
-  .day-pill.active .dow{color:var(--ink);}
-  .slot-row{display:flex; gap:8px; flex-wrap:wrap;}
-  .slot{
-    border:1.5px solid var(--line); border-radius:2px;
-    padding:9px 14px; font-size:0.875rem; font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
-    cursor:pointer; background:var(--paper); color:var(--ink);
-  }
-  .slot.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
-  .slot:hover:not(.active){border-color:var(--ink);}
-  form .frow{margin-bottom:14px;}
   form label{
     display:block; font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; font-weight:600;
     letter-spacing:0.06em; text-transform:uppercase; color:var(--grey); margin-bottom:6px;
@@ -224,12 +169,6 @@
     outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange);
   }
   form textarea{resize:vertical; min-height:64px;}
-  .book-summary{
-    margin-top:6px; margin-bottom:16px;
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.7812rem;
-    background:var(--paper-dim); border:1px dashed var(--line); border-radius:3px;
-    padding:10px 12px; color:var(--steel);
-  }
   .book-note{
     font-size:0.7812rem; color:var(--grey); margin-top:14px; line-height:1.5;
   }
@@ -244,10 +183,6 @@
   }
   .faq-item summary::-webkit-details-marker{display:none;}
   .faq-item summary .qhead{display:flex; align-items:center; flex-grow:1;}
-  .faq-item summary .qnum{
-    font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; color:var(--orange-dark);
-    margin-right:14px; flex-shrink:0;
-  }
   .faq-item summary .qtext{flex-grow:1;}
   .faq-item summary .plus{
     font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:1.375rem; line-height:1; color:var(--orange-dark);
@@ -265,18 +200,14 @@
   section.hero .job-card{order:2; margin:24px 10px 30px 0;}
   .offer-grid{grid-template-columns:1fr;}
   .offer-col + .offer-col{border-left:none; border-top:1.5px solid var(--ink);}
-  .book-body{grid-template-columns:1fr;}
   .p-step{grid-template-columns:1fr; gap:16px;}
-  .p-step .step-num .big{font-size:1.5rem;}
   .faq-item .faq-a{padding-left:2px;}
 }
-
   /* ---------- 6 Nov: Build Spec tidy-up ---------- */
   section{padding:72px 0;}
   .hero{padding-bottom:56px;}
   .hero .eyebrow{margin-bottom:22px;}
   .offer-list li > span{display:block;}
-  #security .p-step .step-num .big{margin-top:0;}
   .cta-band{background:var(--ink); color:var(--paper);}
   .cta-band .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;}
   .cta-band h2{font-size:clamp(1.625rem,3vw,2.25rem); max-width:620px; margin-top:14px;}
@@ -309,8 +240,8 @@
   }
 }
 </script>
-<script src="site.js?v=20261221" defer></script>
-<script src="consent.js?v=20261216" defer></script>
+<script src="site.js?v=b9740dcf" defer></script>
+<script src="consent.js?v=e38ac9f3" defer></script>
 <style id="ux">
   .btn{font-size:1rem;}
   .btn-sm{min-height:44px; font-size:0.875rem;}
@@ -654,7 +585,6 @@
     section#performance, section#security, section#standards, section#checks, section#handover, section.faq, section.cta-band{padding-top:48px !important;}
     section#performance, section#security, section#standards, section#checks, section#handover, section.faq, section.cta-band{padding-bottom:48px !important;}
   }
-  .faq-item summary .qnum{min-width:24px;}
   .faq-item .faq-a{padding-left:40px !important;}
 </style>
 
@@ -666,7 +596,6 @@ html{background:#1C2024;} body{background:var(--paper);}
   :where(.case-body,.o-card,.text-bubble,.brand-strip,.p-step-body,.service,.founder-copy,.mission,.c-card,.stat-card,.found-card,.j-col,.j-bars,.review-card,.rev-card,.r-card,.faq-a,.book-side,.call-list,.meta) p,
   :where(.case-body,.o-card,.service,.c-card,.stat-card,.found-card,.j-col) li,
   .faq-a{text-align:left !important; -webkit-hyphens:manual !important; hyphens:manual !important;}
-
   /* About: badge beside name and role, the story full width underneath */
   .founder-row{grid-template-columns:56px 1fr !important; column-gap:14px !important; row-gap:0 !important; align-items:center !important;}
   .founder-badge{width:56px !important; height:56px !important; grid-row:1 / span 2;}
@@ -676,13 +605,10 @@ html{background:#1C2024;} body{background:var(--paper);}
   .founder-copy .role{grid-column:2; align-self:start; margin-bottom:0 !important;}
   .founder-copy > :not(.name):not(.role){grid-column:1 / -1;}
   .founder-copy > .name + .role + *{margin-top:16px !important;}
-
   /* Numbered steps: the number is its own small label above the title (clear space, nothing crowding it),
      then the title, then the text, all on one left edge */
   .p-step{display:grid !important; grid-template-columns:1fr !important; row-gap:0 !important;}
   .p-step .p-step-body{display:block !important;}
-  .p-step .step-num{display:flex !important; align-items:baseline; gap:6px; margin:0 0 8px !important;}
-  .p-step .step-num .big{display:inline !important; margin:0 !important; font-size:1.125rem !important; line-height:1 !important; color:var(--orange-dark);}
   .p-step .p-step-body > h3{margin:0 0 8px !important; min-height:0 !important; height:auto !important;}
   .p-step .p-step-body > p{margin:0 !important;}
   /* Hero buttons: too wide to sit side by side on a phone, so both full width, same size, stacked (main one first) */

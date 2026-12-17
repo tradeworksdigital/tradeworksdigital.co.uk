@@ -83,8 +83,13 @@
     });
     function startWhenShown(el) {
       var card = el.closest('.reveal, .reveal-stagger');
-      if (card && document.documentElement.classList.contains('reveal-ready') && !card.classList.contains('is-in')) {
-        return setTimeout(function () { startWhenShown(el); }, 150);
+      if (card && doc.classList.contains('reveal-ready') && !card.classList.contains('is-in')) {
+        // Wait for the card's fade-in to start (it gets .is-in), without polling.
+        var mo = new MutationObserver(function () {
+          if (card.classList.contains('is-in')) { mo.disconnect(); startWhenShown(el); }
+        });
+        mo.observe(card, { attributes: true, attributeFilter: ['class'] });
+        return;
       }
       setTimeout(function () { countUp(el); }, card ? 350 : 0); /* let the fade-in finish first */
     }
@@ -125,11 +130,6 @@
       delete data.website;
       if (data.service) { data.message = 'Service: ' + data.service + '\n\n' + (data.message || ''); delete data.service; } // the CRM relay keeps the message, so the choice travels inside it
       data.elapsed_ms = Date.now() - formShownAt; // the relay ignores forms filled in under 3 seconds (bots)
-      if (form.getAttribute('action').indexOf('CRM_ENQUIRY_URL') !== -1) {
-        status.textContent = 'This form isn\u2019t connected yet. Please email mosa@tradeworksdigital.co.uk instead.';
-        status.hidden = false;
-        return;
-      }
       btn.disabled = true;
       btn.textContent = 'Sending\u2026';
       fetch(form.getAttribute('action'), { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
@@ -148,44 +148,6 @@
         });
     });
   }
-  /* ---------- Newsletter sign-up (footer) -> relay -> listmonk (sends the confirm email) + Twenty ---------- */
-  var subShownAt = Date.now();
-  Array.prototype.forEach.call(document.querySelectorAll('form[data-subscribe]'), function (sub) {
-    if (!window.fetch) return;
-    sub.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = sub.querySelector('[data-subscribe-status]');
-      var btn = sub.querySelector('button[type="submit"]');
-      var email = sub.querySelector('input[type="email"]');
-      if (!email.checkValidity() || !email.value.trim()) {
-        status.textContent = 'Please enter your email address.';
-        status.hidden = false;
-        email.focus();
-        return;
-      }
-      var data = {};
-      new FormData(sub).forEach(function (v, k) { data[k] = String(v).trim(); });
-      if (data.website) return; // spam trap
-      delete data.website;
-      data.elapsed_ms = Date.now() - subShownAt;
-      btn.disabled = true;
-      btn.textContent = 'Signing you up\u2026';
-      fetch(sub.getAttribute('action'), { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
-        .then(function (res) {
-          if (!res.ok) throw new Error('bad');
-          email.hidden = true;
-          btn.hidden = true;
-          status.textContent = 'Nearly done: check your inbox and click the link to confirm.';
-          status.hidden = false;
-        })
-        .catch(function () {
-          btn.disabled = false;
-          btn.textContent = 'Sign Me Up';
-          status.textContent = 'That didn\u2019t go through. Please try again in a minute.';
-          status.hidden = false;
-        });
-    });
-  });
 
   // Work tabs (homepage: Case studies / Blog). Arrow keys move between tabs.
   var tablists = document.querySelectorAll('[role="tablist"]');

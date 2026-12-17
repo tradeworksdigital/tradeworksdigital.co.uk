@@ -33,7 +33,7 @@
 <link rel="preload" href="/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261224">
+<link rel="stylesheet" href="site.css?v=560467e9">
 <style>
   h1,h2{font-family:'Archivo Black', 'Archivo Black Fallback', sans-serif; font-weight:400; letter-spacing:-0.01em; line-height:1.1;}
   .hero{padding:60px 0 16px;}
@@ -47,19 +47,14 @@
   .doc li{margin-bottom:8px;}
   .doc a{color:var(--orange-dark); font-weight:600;}
   .doc strong{font-weight:700; color:var(--ink);}
-  .notice{
-    background:var(--paper-dim); border:1.5px dashed var(--line); border-radius:6px;
-    padding:18px 20px; margin-bottom:36px; font-size:0.8438rem; color:var(--steel);
-  }
   .updated{
     font-family:'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size:0.75rem; color:var(--grey);
     margin-bottom:36px; display:block;
   }
-  .footer-wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
   .sf-legal{display:inline-flex; gap:20px; flex-wrap:wrap;}
 </style>
-<script src="site.js?v=20261221" defer></script>
-<script src="consent.js?v=20261216" defer></script>
+<script src="site.js?v=b9740dcf" defer></script>
+<script src="consent.js?v=e38ac9f3" defer></script>
 <style id="ux">
   .btn{font-size:1rem;}
   .btn-sm{min-height:44px; font-size:0.875rem;}
@@ -278,7 +273,6 @@ html{background:#1C2024;} body{background:var(--paper);}
   :where(.case-body,.o-card,.text-bubble,.brand-strip,.p-step-body,.service,.founder-copy,.mission,.c-card,.stat-card,.found-card,.j-col,.j-bars,.review-card,.rev-card,.r-card,.faq-a,.book-side,.call-list,.meta) p,
   :where(.case-body,.o-card,.service,.c-card,.stat-card,.found-card,.j-col) li,
   .faq-a{text-align:left !important; -webkit-hyphens:manual !important; hyphens:manual !important;}
-
   /* About: badge beside name and role, the story full width underneath */
   .founder-row{grid-template-columns:56px 1fr !important; column-gap:14px !important; row-gap:0 !important; align-items:center !important;}
   .founder-badge{width:56px !important; height:56px !important; grid-row:1 / span 2;}
@@ -288,13 +282,10 @@ html{background:#1C2024;} body{background:var(--paper);}
   .founder-copy .role{grid-column:2; align-self:start; margin-bottom:0 !important;}
   .founder-copy > :not(.name):not(.role){grid-column:1 / -1;}
   .founder-copy > .name + .role + *{margin-top:16px !important;}
-
   /* Numbered steps: the number is its own small label above the title (clear space, nothing crowding it),
      then the title, then the text, all on one left edge */
   .p-step{display:grid !important; grid-template-columns:1fr !important; row-gap:0 !important;}
   .p-step .p-step-body{display:block !important;}
-  .p-step .step-num{display:flex !important; align-items:baseline; gap:6px; margin:0 0 8px !important;}
-  .p-step .step-num .big{display:inline !important; margin:0 !important; font-size:1.125rem !important; line-height:1 !important; color:var(--orange-dark);}
   .p-step .p-step-body > h3{margin:0 0 8px !important; min-height:0 !important; height:auto !important;}
   .p-step .p-step-body > p{margin:0 !important;}
   /* Hero buttons: too wide to sit side by side on a phone, so both full width, same size, stacked (main one first) */
