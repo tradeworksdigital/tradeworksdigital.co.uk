@@ -409,6 +409,14 @@
   @media (max-width:860px){
     .hero-visual .phone-link{width:230px; margin:0 auto;}
     .mini-ticket.lm{left:0; bottom:60px; width:224px;}
+    /* Phones: proof first. Headline, price line, then the GCC phone and card, then the buttons */
+    section.hero .hero-grid{gap:0;}
+    section.hero .hero-grid > div:first-child{display:contents;}
+    section.hero .hero-grid h1{order:1;}
+    section.hero .hero-grid .lede{order:2;}
+    section.hero .hero-visual{order:3; margin:28px 0 34px;}
+    section.hero .hero-ctas{order:4;}
+    section.hero .trust-row{order:5;}
   }
 </style>
 <style id="design-v2">
